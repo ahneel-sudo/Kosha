@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<!-- Only this page's own two scripts may run (by hash, filled in by build.mjs); no network requests at all. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qoggKPvhNPu4lBXuh46rYotI2Pk7PFMct5NFgZShC84=' 'sha256-iAOJ7+ljjZE3SmA/PESVWzjui4PEkdnEvbJ/bAbXdmE='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OneDrive Backup · arcmac</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%20role%3D%22img%22%20aria-label%3D%22arcmac%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22fvt%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231a1e29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2307080c%22%2F%3E%3C%2FlinearGradient%3E%0A%3ClinearGradient%20id%3D%22fvr%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236fe7ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232b6cff%22%2F%3E%3C%2FlinearGradient%3E%0A%3CradialGradient%20id%3D%22fvh%22%20cx%3D%22.5%22%20cy%3D%22.5%22%20r%3D%22.5%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232f8cff%22%20stop-opacity%3D%22.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232f8cff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3Cfilter%20id%3D%22fvg%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%225%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%0A%3C%2Fdefs%3E%0A%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%2256%22%20fill%3D%22url(%23fvt)%22%2F%3E%0A%3Crect%20x%3D%228.5%22%20y%3D%228.5%22%20width%3D%22239%22%20height%3D%22239%22%20rx%3D%2255.5%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%22.08%22%2F%3E%0A%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%2296%22%20fill%3D%22url(%23fvh)%22%2F%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23fvr)%22%20stroke-linecap%3D%22round%22%20filter%3D%22url(%23fvg)%22%3E%0A%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%2286%22%20stroke-width%3D%229%22%20stroke-dasharray%3D%22104%2031%22%20transform%3D%22rotate(-80%20128%20128)%22%2F%3E%0A%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%2266%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%2258%2020%2018%2020%22%20stroke-opacity%3D%22.8%22%20transform%3D%22rotate(35%20128%20128)%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%23eef8ff%22%20stroke-width%3D%2215%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20filter%3D%22url(%23fvg)%22%3E%0A%3Cpath%20d%3D%22M98%20168%20L128%2086%20L158%20168%22%2F%3E%3Cpath%20d%3D%22M109%20140%20H147%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E">
+<style>
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --side: #eceef2; --text: #1d1f23; --dim: #5d6470; --faint: #8b929c;
+  --line: #dfe2e7; --accent: #0a6ec8; --accent-soft: #e3effb; --warn: #b45f00; --warn-soft: #fff4e5;
+  --ok: #1e8a4c; --fail: #c62828; --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191d; --panel: #212429; --side: #1b1e22; --text: #eceef1; --dim: #a3aab4; --faint: #737a85;
+    --line: #33373e; --accent: #4ea3ef; --accent-soft: #1b3550; --warn: #ffb259; --warn-soft: #3a2a14;
+    --ok: #4cc27c; --fail: #ff6b6b;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+#app { display: grid; grid-template-columns: 208px 1fr; height: 100%; }
+aside { background: var(--side); border-right: 1px solid var(--line); padding: 20px 12px; display: flex; flex-direction: column; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.brand b { font-size: 17px; display: block; }
+.brand span { font-size: 12px; color: var(--dim); }
+nav { display: flex; flex-direction: column; gap: 2px; }
+nav button { all: unset; cursor: pointer; padding: 7px 10px; border-radius: 8px; color: var(--text); }
+nav button:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+nav button.active { background: var(--accent); color: #fff; }
+nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.foot { margin-top: auto; padding: 0 8px; font-size: 12px; color: var(--faint); }
+main { overflow: auto; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 20px 24px 40px; }
+h1 { font-size: 22px; margin: 4px 0 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; justify-content: space-between; gap: 12px; }
+.center { align-items: center; }
+.gap { gap: 16px; }
+.grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.title { font-size: 20px; font-weight: 600; }
+.strong { font-weight: 600; }
+.dim { color: var(--dim); }
+.faint { color: var(--faint); }
+.small { font-size: 13px; }
+.tiny { font-size: 12px; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; }
+.ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.big { padding: 10px 20px; font-size: 15px; font-weight: 600; }
+.small-btn { padding: 2px 8px; font-size: 12px; }
+.icon-btn { padding: 2px 10px; font-size: 16px; line-height: 1.2; border-color: transparent; background: transparent; color: var(--dim); }
+.link { all: unset; cursor: pointer; color: var(--accent); font-size: 12px; padding: 8px; }
+.status-icon { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; font-weight: 700; flex: none; background: var(--accent-soft); color: var(--accent); }
+.status-icon.success { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.status-icon.partial, .status-icon.failed { background: var(--warn-soft); color: var(--warn); }
+.status-icon.spin { animation: spin 1.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+.bar div { height: 100%; background: var(--accent); border-radius: 4px; transition: width .2s; }
+.bar.busy div { animation: slide 1.2s ease-in-out infinite alternate; }
+@keyframes slide { from { margin-left: 0; } to { margin-left: 70%; } }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stats b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 12px; color: var(--dim); }
+.warn { display: flex; gap: 12px; background: var(--warn-soft); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+.warn-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--warn); color: var(--panel); display: grid; place-items: center; font-weight: 700; flex: none; }
+.warn-text { color: var(--warn); }
+.fail-text, .failed-text { color: var(--fail); }
+.success-text { color: var(--ok); }
+.partial-text { color: var(--warn); }
+.notice { display: flex; gap: 8px; align-items: flex-start; background: var(--accent-soft); border-radius: var(--radius); padding: 8px 12px; margin-bottom: 16px; }
+.folder { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.folder-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 16px; flex: none; }
+.switch { position: relative; width: 40px; height: 24px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.switch span { position: absolute; inset: 0; background: var(--line); border-radius: 12px; cursor: pointer; transition: background .15s; }
+.switch span::after { content: ""; position: absolute; left: 2px; top: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::after { transform: translateX(16px); }
+.switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drop { border: 2px dashed var(--line); border-radius: var(--radius); padding: 20px; text-align: center; margin-top: 8px; transition: border-color .15s, background .15s; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.field { display: grid; grid-template-columns: 200px 1fr; gap: 12px; align-items: center; }
+.field label { color: var(--dim); }
+input, select, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+textarea { width: 100%; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; resize: vertical; }
+.check { display: flex; gap: 8px; align-items: center; }
+.history { display: flex; gap: 16px; align-items: flex-start; }
+.runs { width: 240px; flex: none; display: flex; flex-direction: column; gap: 4px; }
+.run { display: flex; gap: 8px; align-items: center; text-align: left; border-color: transparent; background: transparent; }
+.run .grow { gap: 0; }
+.run.selected { background: var(--panel); border-color: var(--line); }
+.badge { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; color: #fff; background: var(--faint); }
+.badge.success { background: var(--ok); }
+.badge.partial { background: var(--warn); }
+.badge.failed { background: var(--fail); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--dim); font-size: 12px; }
+.issue { display: flex; gap: 8px; padding: 4px 0; }
+details summary { cursor: pointer; }
+.nav-label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--faint); padding: 12px 10px 4px; }
+.dash-link { display: flex !important; align-items: center; gap: 8px; min-width: 0; }
+.nav-add { color: var(--accent) !important; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+.dot.success { background: var(--ok); }
+.dot.partial, .dot.waiting { background: var(--warn); }
+.dot.failed { background: var(--fail); }
+.dot.running { background: var(--accent); animation: pulse 1s ease-in-out infinite alternate; }
+nav button.active .dot { outline: 2px solid #fff; }
+@keyframes pulse { to { opacity: .3; } }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: -8px 0 16px; }
+.tabs button { border: none; background: none; border-radius: 0; padding: 8px 12px; color: var(--dim); border-bottom: 2px solid transparent; }
+.tabs button.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.home-bar { margin-bottom: 16px; flex-wrap: wrap; }
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.dash-card { margin-bottom: 0; }
+.link-title { all: unset; cursor: pointer; font-size: 16px; font-weight: 600; }
+.link-title:hover { color: var(--accent); }
+.link-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.small-icon { width: 36px; height: 36px; font-size: 16px; }
+.bulk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; }
+.folder.picked { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.pick { width: 16px; height: 16px; flex: none; }
+.add-title { margin-top: 8px; }
+.times, .days { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.time-chip { display: inline-flex; align-items: center; gap: 2px; }
+.day { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; user-select: none; }
+.day input { position: absolute; opacity: 0; width: 0; height: 0; }
+.day.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.day:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.os-choice { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.os { padding: 6px 16px; cursor: pointer; user-select: none; }
+.os input { position: absolute; opacity: 0; width: 0; height: 0; }
+.os.on { background: var(--accent); color: #fff; }
+.os:focus-within { outline: 2px solid var(--accent); outline-offset: -2px; }
+.brand-logo { width: 40px; height: 40px; flex: none; display: block; }
+.brand-logo svg, .about-logo svg { width: 100%; height: 100%; display: block; }
+.about-logo { width: 64px; height: 64px; flex: none; }
+.about a, .home-bar a, .foot a { color: var(--accent); }
+.maker { display: block; margin-bottom: 6px; color: var(--dim); }
+.sched { font-size: 13px; margin-top: 2px; color: var(--dim); }
+.sched::before { content: "◷ "; }
+.sched.blocked, .sched.access, .sched.waiting { color: var(--warn); }
+.sched.due, .sched.running { color: var(--accent); }
+@media (max-width: 760px) { #app { grid-template-columns: 1fr; } aside { flex-direction: row; flex-wrap: wrap; } .foot { display: none; } .history { flex-direction: column; } .runs { width: 100%; } .field { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <div class="brand">
+      <span class="brand-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="arcmac">
+<defs>
+<linearGradient id="sbt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1e29"/><stop offset="1" stop-color="#07080c"/></linearGradient>
+<linearGradient id="sbr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fe7ff"/><stop offset="1" stop-color="#2b6cff"/></linearGradient>
+<radialGradient id="sbh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2f8cff" stop-opacity=".35"/><stop offset="1" stop-color="#2f8cff" stop-opacity="0"/></radialGradient>
+<filter id="sbg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="56" fill="url(#sbt)"/>
+<rect x="8.5" y="8.5" width="239" height="239" rx="55.5" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<circle cx="128" cy="128" r="96" fill="url(#sbh)"/>
+<g fill="none" stroke="url(#sbr)" stroke-linecap="round" filter="url(#sbg)">
+<circle cx="128" cy="128" r="86" stroke-width="9" stroke-dasharray="104 31" transform="rotate(-80 128 128)"/>
+<circle cx="128" cy="128" r="66" stroke-width="5" stroke-dasharray="58 20 18 20" stroke-opacity=".8" transform="rotate(35 128 128)"/>
+</g>
+<g fill="none" stroke="#eef8ff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" filter="url(#sbg)">
+<path d="M98 168 L128 86 L158 168"/><path d="M109 140 H147"/>
+</g>
+</svg></span><div><b>OneDrive Backup</b><span id="brand-sub"></span></div>
+    </div>
+    <nav id="nav" aria-label="Dashboards"></nav>
+    <div class="foot"><span class="maker">Created by <a href="https://arcmac.app" target="_blank" rel="noopener noreferrer">arcmac.app</a> · <a href="mailto:support@arcmac.app">support@arcmac.app</a></span><span id="foot-text">Runs in Chrome or Edge.</span></div>
+  </aside>
+  <main>
+    <div class="wrap">
+      <h1 id="page-title">OneDrive Backup · arcmac</h1>
+      <div id="tabs"></div>
+      <div id="notice" aria-live="polite"></div>
+      <div id="page"></div>
+    </div>
+  </main>
+</div>
+<script>
+// ---- OneDrive Backup engine: no DOM here, so it can be tested outside the browser ----
+"use strict";
+
+const Engine = (() => {
+  const OWNER_FILE = ".onedrive-backup-owner";
+  /// The marker's earlier name, also written by the Mac app version: still read,
+  /// so the two never share one computer folder by accident.
+  const LEGACY_OWNER_FILE = ".kosha-owner";
+  const ISSUE_LIMIT = 300;
+  const DEFAULT_EXCLUDES = [
+    ".DS_Store", ".localized", "Icon\r", "._*", "*.tmp", "~$*", ".Trash", ".Trashes", "*.icloud",
+    ".TemporaryItems", ".Spotlight-V100", ".fseventsd", "*.crdownload", "*.download", "*.part", "*.crswap",
+    // Windows housekeeping files
+    "Thumbs.db", "ehthumbs.db", "desktop.ini", "$RECYCLE.BIN", "System Volume Information",
+  ];
+  const WINDOWS_EXCLUDES = ["Thumbs.db", "ehthumbs.db", "desktop.ini", "$RECYCLE.BIN", "System Volume Information"];
+  const DEFAULT_FOLDERS = ["Desktop", "Documents", "Movies", "Music", "Downloads"];
+
+  // ---- OneDrive for work or school name rules ----
+  const INVALID = new Set(['"', "*", ":", "<", ">", "?", "/", "\\", "|"]);
+  const RESERVED = new Set([".lock", "con", "prn", "aux", "nul", "desktop.ini",
+    ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap(n => [`com${n}`, `lpt${n}`])]);
+  const MAX_FILE = 250 * 1024 ** 3;
+  const MAX_PATH = 400;
+
+  function nameProblem(name) {
+    for (const ch of name) if (INVALID.has(ch)) return `name contains "${ch}", which OneDrive does not allow`;
+    const lower = name.toLowerCase();
+    if (RESERVED.has(lower)) return `"${name}" is a name OneDrive reserves`;
+    if (name.startsWith("~$")) return "names starting with ~$ are Office lock files OneDrive skips";
+    if (lower.includes("_vti_")) return "names containing _vti_ are not allowed in OneDrive";
+    if (name !== name.trim()) return "name starts or ends with a space";
+    return null;
+  }
+
+  function pathProblem(pathInOneDrive, size) {
+    for (const part of pathInOneDrive.split("/")) {
+      const p = nameProblem(part);
+      if (p) return p;
+    }
+    if ([...pathInOneDrive].length > MAX_PATH) return `path is ${[...pathInOneDrive].length} characters; OneDrive allows ${MAX_PATH}`;
+    if (size > MAX_FILE) return "file is larger than 250 GB, OneDrive's limit";
+    return null;
+  }
+
+  /// A folder name this tool creates itself, made safe for OneDrive.
+  function safeName(name, fallback) {
+    let out = [...(name || "")].map(c => (INVALID.has(c) ? "-" : c)).join("").trim();
+    while (out.endsWith(".")) out = out.slice(0, -1);
+    if (!out || nameProblem(out)) return fallback;
+    return out;
+  }
+
+  /// Names the OneDrive app gives its folders: OneDrive, OneDrive-YourOrg, OneDrive - YourOrg.
+  function isOneDriveFolderName(name) {
+    return /^OneDrive($|-| - )/i.test(name || "");
+  }
+
+  function isSharedLibraryName(name) {
+    return /sharedlibraries/i.test(name || "");
+  }
+
+  // ---- Exclusions: shell wildcards matched against one name, ignoring case ----
+  function globToRegExp(glob) {
+    let re = "";
+    for (let i = 0; i < glob.length; i++) {
+      const c = glob[i];
+      if (c === "*") re += ".*";
+      else if (c === "?") re += ".";
+      else if (c === "[") {
+        const end = glob.indexOf("]", i + 1);
+        if (end > i + 1) {
+          let body = glob.slice(i + 1, end).replace(/\\/g, "\\\\");
+          if (body.startsWith("!")) body = "^" + body.slice(1); // [!abc]: none of these, as in the Mac app
+          re += "[" + body + "]";
+          i = end;
+        }
+        else re += "\\[";
+      } else re += c.replace(/[.+^${}()|\\\]]/g, "\\$&");
+    }
+    return new RegExp("^" + re + "$", "is");
+  }
+
+  function makeExcluder(patterns, skipHidden) {
+    const res = (patterns || []).map(p => p.trim()).filter(Boolean)
+      .map(p => (p === "Icon\\r" ? "Icon\r" : p)).map(globToRegExp);
+    return name => (skipHidden && name.startsWith(".")) || res.some(r => r.test(name));
+  }
+
+  /// How relative paths are compared for mirror deletion: the Mac's disk ignores case.
+  const matchKey = rel => rel.normalize("NFC").toLowerCase();
+
+  // ---- Schedule: due when the next time after the last good backup has passed ----
+  function nextRun(schedule, lastRun) {
+    if (!schedule || schedule.kind === "manual") return null;
+    if (lastRun == null) return new Date(0);
+    const last = new Date(lastRun);
+    if (schedule.kind === "hourly") return new Date(last.getTime() + 3600e3);
+    if (schedule.kind === "every6Hours") return new Date(last.getTime() + 6 * 3600e3);
+    // daily: the first chosen time, on a chosen day, after the last backup
+    const times = scheduleTimes(schedule);
+    const days = Array.isArray(schedule.days) && schedule.days.length ? schedule.days : [0, 1, 2, 3, 4, 5, 6];
+    for (let offset = 0; offset <= 7; offset++) {
+      const day = new Date(last.getFullYear(), last.getMonth(), last.getDate() + offset);
+      if (!days.includes(day.getDay())) continue;
+      for (const t of times) {
+        const at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), t.hour, t.minute, 0, 0);
+        if (at > last) return at;
+      }
+    }
+    return null;
+  }
+
+  /// The daily times, sorted; older plans stored a single hour and minute.
+  function scheduleTimes(schedule) {
+    const list = Array.isArray(schedule.times) && schedule.times.length
+      ? schedule.times
+      : [{ hour: schedule.hour ?? 13, minute: schedule.minute ?? 0 }];
+    return list.slice().sort((a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute));
+  }
+  const isDue = (schedule, lastRun, now = new Date()) => {
+    const n = nextRun(schedule, lastRun);
+    return n != null && n <= now;
+  };
+
+  /// The last run that counts for the schedule: a full backup that got files
+  /// across. A "Back Up Selected" run only covered some folders, so it doesn't.
+  const lastFullBackup = history => (history || []).find(r => (r.outcome === "success" || r.outcome === "partial") && !r.selection);
+
+  /// Which dashboards a scheduled check should start now. Skips dashboards that
+  /// are busy, never backed up by hand, have nothing to back up, or failed or
+  /// were stopped in the last hour.
+  function dueDashboards(dashboards, historyOf, now = new Date(), isBusy = () => false) {
+    const due = [];
+    for (const d of dashboards) {
+      if (isBusy(d.id)) continue;
+      const history = historyOf(d.id) || [];
+      if (!d.oneDrive || !d.sources.some(s => s.enabled)) continue;    // nothing to do: never record a failure for it
+      const last = history[0];
+      if (last && (last.outcome === "failed" || last.outcome === "cancelled") && now - new Date(last.finished) < 3600e3) continue;
+      const base = scheduleBase(d, history);
+      if (base == null) continue;                                      // no start point yet (set when the schedule is saved)
+      if (isDue(d.schedule, base, now)) due.push(d.id);
+    }
+    return due;
+  }
+
+  /// Where the schedule counts from: the later of the last full backup and the
+  /// moment the schedule was set, so changing the time never fires a backup
+  /// for a time that has already passed today.
+  function scheduleBase(d, history) {
+    const full = lastFullBackup(history);
+    const a = full ? Date.parse(full.finished) : null;
+    const b = d.schedule.since ? Date.parse(d.schedule.since) : null;
+    if (a == null && b == null) return null;
+    return new Date(Math.max(a ?? -Infinity, b ?? -Infinity));
+  }
+
+  /// One plain sentence on whether and when the schedule will run, for the page.
+  /// `needsAccess`: Chrome must be asked again before files can be read.
+  function scheduleStatus(d, history, now = new Date(), { needsAccess = false, busy = false } = {}) {
+    if (d.schedule.kind === "manual") return { state: "off", text: "No schedule: backs up only when you click Back Up Now." };
+    if (busy) return { state: "running", text: "Backing up now." };
+    if (!d.oneDrive) return { state: "blocked", text: "Schedule paused: choose the OneDrive folder first." };
+    if (!d.sources.length) return { state: "blocked", text: "Schedule paused: add folders to back up first." };
+    if (!d.sources.some(s => s.enabled)) return { state: "blocked", text: "Schedule paused: every folder is switched off." };
+    const last = (history || [])[0];
+    if (last && (last.outcome === "failed" || last.outcome === "cancelled") && now - new Date(last.finished) < 3600e3) {
+      return { state: "waiting", text: `The last backup ${last.outcome === "failed" ? "failed" : "was stopped"}, so the schedule tries again after ${new Date(Date.parse(last.finished) + 3600e3).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.`, retry: new Date(Date.parse(last.finished) + 3600e3) };
+    }
+    const base = scheduleBase(d, history);
+    const next = base == null ? null : nextRun(d.schedule, base);
+    if (!next) return { state: "blocked", text: "No scheduled time found: check the days and times." };
+    if (needsAccess) {
+      return { state: "access", next, text: next <= now
+        ? "A scheduled backup is due, but Chrome needs you to click Allow Access first."
+        : "Chrome needs you to click Allow Access, or the next scheduled backup can't run." };
+    }
+    if (next <= now) return { state: "due", next, text: "A scheduled backup is due and starts within a minute." };
+    return { state: "ok", next, text: "" };
+  }
+
+  /// A time for "Add a time": four hours after the last one, or the next free hour after that.
+  function nextFreeTime(times) {
+    const taken = new Set(times.map(t => t.hour * 60 + t.minute));
+    const last = times[times.length - 1] || { hour: 13, minute: 0 };
+    for (let step = 4; step < 28; step++) {
+      const hour = (last.hour + step) % 24;
+      if (!taken.has(hour * 60 + last.minute)) return { hour, minute: last.minute };
+    }
+    return null;
+  }
+
+  // ---- Helpers over File System Access handles ----
+  async function childDir(dir, name, create) {
+    try { return await dir.getDirectoryHandle(name, { create }); }
+    catch (e) { if (!create && (e.name === "NotFoundError" || e.name === "TypeMismatchError")) return null; throw e; }
+  }
+  async function childFile(dir, name) {
+    try { return await dir.getFileHandle(name); }
+    catch (e) { if (e.name === "NotFoundError" || e.name === "TypeMismatchError") return null; throw e; }
+  }
+  const describe = e => {
+    if (!e) return "unknown error";
+    switch (e.name) {
+      case "NotAllowedError": return "permission denied";
+      case "NotFoundError": return "the file or folder disappeared while backing up";
+      case "NotReadableError": return "the file changed or could not be read (it is retried next time)";
+      case "QuotaExceededError": return "the disk is full";
+      case "InvalidModificationError": return "the file is in use";
+      case "AbortError": return "stopped";
+      default: return e.message || String(e);
+    }
+  };
+
+  // ---- Owner marker: which install backs up into a computer folder ----
+  const isoNoMillis = d => d.toISOString().replace(/\.\d{3}Z$/, "Z");
+
+  async function claimOwner(root, installID, computerName) {
+    const fh = await root.getFileHandle(OWNER_FILE, { create: true });
+    const w = await fh.createWritable();
+    await w.write(JSON.stringify({ claimed: isoNoMillis(new Date()), computerName, installID: installID.toUpperCase() }, null, 2));
+    await w.close();
+  }
+
+  /// "ours" | {other: name} | {error: text}
+  async function checkOwner(root, installID, computerName) {
+    for (const name of [OWNER_FILE, LEGACY_OWNER_FILE]) {
+      const fh = await childFile(root, name);
+      if (!fh) continue;
+      try {
+        const c = JSON.parse(await (await fh.getFile()).text());
+        if (String(c.installID).toLowerCase() !== installID.toLowerCase()) return { other: c.computerName || "another computer" };
+        if (name === OWNER_FILE) return "ours";
+        break; // ours under the old name: write the new one below
+      } catch (e) {
+        let others = 0;
+        for await (const [n] of root.entries()) if (n !== OWNER_FILE && n !== LEGACY_OWNER_FILE && n !== ".DS_Store") others++;
+        if (others) return { error: `the owner marker is damaged (${describe(e)})` };
+      }
+    }
+    try { await claimOwner(root, installID, computerName); return "ours"; }
+    catch (e) { return { error: describe(e) }; }
+  }
+
+  // ---- The backup ----
+  /**
+   * settings: { sources:[{id,name,backupName,enabled,handle}], oneDrive: handle, backupFolderName,
+   *             computerName, deletionPolicy:'keep'|'mirror', excludes:[], skipHidden, installID }
+   * opts: { onProgress(state), signal (AbortSignal), canRead(source) -> Promise<bool>, guardShare, guardMinimum }
+   */
+  async function runBackup(settings, opts = {}) {
+    const started = new Date();
+    const signal = opts.signal;
+    const stopped = () => signal && signal.aborted;
+    const state = { phase: "preparing", sourceName: "", currentItem: "", filesScanned: 0,
+                    filesToCopy: 0, bytesToCopy: 0, filesCopied: 0, bytesCopied: 0 };
+    const progress = () => opts.onProgress && opts.onProgress({ ...state });
+    const issues = [];
+    let issueCount = 0;
+    const addIssue = (kind, path, reason) => { issueCount++; if (issues.length < ISSUE_LIMIT) issues.push({ kind, path, reason }); };
+    const removed = [];
+    const finish = (outcome, sources, message, extra = {}) => ({
+      id: crypto.randomUUID(), started: started.toISOString(), finished: new Date().toISOString(),
+      outcome, sources, issues, issueCount, message: message || null, removed, ...extra,
+    });
+    const guardShare = opts.guardShare ?? 0.5;
+    const guardMinimum = opts.guardMinimum ?? 100;
+
+    progress();
+    const od = settings.oneDrive;
+    if (!od) return finish("failed", [], "Choose your OneDrive folder first.");
+    if (isSharedLibraryName(od.name)) {
+      return finish("failed", [], `"${od.name}" is a shared SharePoint library that colleagues can open. Choose your own OneDrive folder.`);
+    }
+    const folderName = safeName(settings.backupFolderName, settings.fallbackFolder || "Mac Backup");
+    const macName = safeName(settings.computerName, settings.fallbackComputer || "My Mac");
+
+    let root;
+    try {
+      // Handles point at the real folder: if OneDrive's folder was removed
+      // (signed out), these calls fail instead of recreating it locally.
+      root = await childDir(await childDir(od, folderName, true), macName, true);
+    } catch (e) {
+      return finish("failed", [], `Could not open the OneDrive folder: ${describe(e)}. Open the OneDrive app, sign in, and choose the folder again if needed.`);
+    }
+    const owner = await checkOwner(root, settings.installID, macName);
+    if (owner !== "ours") {
+      if (owner.other) {
+        return finish("failed", [], `Another install ("${owner.other}") already backs up to ${folderName}/${macName}: another computer with the same folder name${settings.macAppHint === false ? "" : ", or the Mac app version on this one"}. Rename this computer's folder, or take the folder over.`, { otherOwner: owner.other });
+      }
+      return finish("failed", [], `Could not read or write the owner marker in the backup folder: ${owner.error}`);
+    }
+
+    const excluded = makeExcluder(settings.excludes ?? DEFAULT_EXCLUDES, settings.skipHidden);
+    const enabled = (settings.sources || []).filter(s => s.enabled);
+    if (!enabled.length) return finish("failed", [], "No folders are switched on for backup.");
+
+    // 1. Scan
+    state.phase = "scanning";
+    const scanned = [];
+    for (const src of enabled) {
+      if (stopped()) break;
+      state.sourceName = src.name;
+      progress();
+      const rep = { name: src.backupName, path: src.name, filesSeen: 0, copied: 0, unchanged: 0, skipped: 0,
+                    failed: 0, deleted: 0, bytesCopied: 0, unreadable: false, incomplete: false, note: null };
+      const s = { src, rep, work: [], seen: new Set(), dest: null, active: true, errors: 0 };
+      scanned.push(s);
+      if (!src.handle || (opts.canRead && !(await opts.canRead(src)))) {
+        rep.unreadable = true; s.active = false;
+        rep.note = "Chrome needs permission to read this folder again. Click Allow Access on the Overview.";
+        continue;
+      }
+      try { s.dest = await childDir(root, src.backupName, true); }
+      catch (e) { rep.unreadable = true; s.active = false; rep.note = `Could not create its backup folder: ${describe(e)}`; continue; }
+      await scanDir(s, src.handle, "", s.dest);
+      if (s.errors) {
+        // Partly read: the rest is backed up, but mirror deletion skips this folder.
+        rep.incomplete = true;
+        rep.note = `${s.errors} item(s) could not be read, so removing deleted files is skipped for this folder this time.`;
+      }
+    }
+    if (stopped()) return finish("cancelled", scanned.map(s => s.rep));
+
+    async function scanDir(s, dir, prefix, destDir) {
+      let entries;
+      try {
+        entries = [];
+        for await (const entry of dir.entries()) entries.push(entry);
+      } catch (e) {
+        s.errors++; s.rep.failed++; addIssue("failed", prefix || s.src.name, `could not list folder: ${describe(e)}`);
+        return;
+      }
+      entries.sort((a, b) => a[0].localeCompare(b[0]));
+      for (const [name, handle] of entries) {
+        if (stopped()) return;
+        const rel = prefix ? `${prefix}/${name}` : name;
+        if (excluded(name)) continue;
+        if (handle.kind === "directory") {
+          if (/\.app$/i.test(name)) {
+            s.rep.skipped++; addIssue("skipped", `${s.src.name}/${rel}`, "app bundle; reinstall apps instead of backing them up");
+            continue;
+          }
+          const p = nameProblem(name);
+          if (p) { s.rep.skipped++; addIssue("skipped", `${s.src.name}/${rel}`, "folder skipped: " + p); continue; }
+          let childDest = null;
+          if (destDir) {
+            try { childDest = await childDir(destDir, name, false); } catch { childDest = null; }
+          }
+          await scanDir(s, handle, rel, childDest);
+          continue;
+        }
+        let file;
+        try { file = await handle.getFile(); }
+        catch (e) {
+          // Unreadable: counted as an error so mirror deletion leaves this folder alone.
+          s.errors++; s.rep.failed++; addIssue("failed", `${s.src.name}/${rel}`, describe(e));
+          continue;
+        }
+        s.rep.filesSeen++;
+        s.seen.add(matchKey(rel));
+        state.filesScanned++;
+        state.currentItem = rel;
+        progress();
+        const problem = pathProblem(`${folderName}/${macName}/${s.src.backupName}/${rel}`, file.size);
+        if (problem) { s.rep.skipped++; addIssue("skipped", `${s.src.name}/${rel}`, problem); continue; }
+        if (destDir && await isUnchanged(destDir, name, file)) { s.rep.unchanged++; continue; }
+        s.work.push({ handle, rel, name, dirRel: prefix, size: file.size, lastModified: file.lastModified });
+        state.filesToCopy++;
+        state.bytesToCopy += file.size;
+      }
+    }
+
+    // A browser cannot set a file's modification date, so the backup copy is
+    // current when it has the same size and was written after the original
+    // last changed. Only metadata is read: online-only copies are not downloaded.
+    async function isUnchanged(destDir, name, file) {
+      try {
+        const fh = await childFile(destDir, name);
+        if (!fh) return false;
+        const d = await fh.getFile();
+        return d.size === file.size && d.lastModified >= file.lastModified;
+      } catch { return false; }
+    }
+
+    // 2. Copy
+    let oneDriveGone = false;
+    const oneDriveStillThere = async () => {
+      try { await od.getDirectoryHandle(folderName); return true; } catch { return false; }
+    };
+    state.phase = "copying";
+    state.currentItem = "";
+    progress();
+    for (const s of scanned) {
+      if (!s.active || stopped() || oneDriveGone) continue;
+      state.sourceName = s.rep.name;
+      const dirCache = new Map([["", s.dest]]);
+      const destDirFor = async rel => {
+        if (dirCache.has(rel)) return dirCache.get(rel);
+        const cut = rel.lastIndexOf("/");
+        const parent = await destDirFor(cut < 0 ? "" : rel.slice(0, cut));
+        const d = await childDir(parent, cut < 0 ? rel : rel.slice(cut + 1), true);
+        dirCache.set(rel, d);
+        return d;
+      };
+      for (const item of s.work) {
+        if (stopped() || oneDriveGone) break;
+        state.currentItem = item.rel;
+        progress();
+        const before = state.bytesCopied;
+        let dir = null, created = false;
+        try {
+          const file = await item.handle.getFile();
+          if (file.lastModified !== item.lastModified || file.size !== item.size) {
+            throw Object.assign(new Error("changed since the scan; it is copied next time"), { name: "Changed" });
+          }
+          dir = await destDirFor(item.dirRel);
+          // getFileHandle(create) makes an empty file at once. Remember whether
+          // it is new, so a failed or stopped copy can take it away again.
+          created = !(await childFile(dir, item.name));
+          const fh = await dir.getFileHandle(item.name, { create: true });
+          // Chrome writes into "<name>.crswap" beside the target and renames it
+          // over the target on close: the finished file appears in one step and
+          // a stopped copy leaves an existing backup copy as it was. The .crswap
+          // file sits inside the OneDrive folder while it grows, though, so
+          // OneDrive may start uploading it; a browser cannot write elsewhere.
+          const writable = await fh.createWritable();
+          const counter = new TransformStream({
+            transform(chunk, ctl) { state.bytesCopied += chunk.byteLength; ctl.enqueue(chunk); progress(); },
+          });
+          await file.stream().pipeThrough(counter).pipeTo(writable, signal ? { signal } : undefined);
+          s.rep.copied++;
+          s.rep.bytesCopied += item.size;
+        } catch (e) {
+          state.bytesCopied = before + item.size;
+          if (created && dir) { try { await dir.removeEntry(item.name); } catch { /* already gone */ } }
+          if (stopped()) break;
+          // Signed out of OneDrive mid-run? Stop once instead of failing every remaining file.
+          if (!(await oneDriveStillThere())) { oneDriveGone = true; break; }
+          s.rep.failed++;
+          let reason = e.name === "Changed" ? e.message : describe(e);
+          // Windows refuses paths longer than about 260 characters in many places. The
+          // page can't see the full path, so this is a hint, not a diagnosis.
+          const inOneDrive = `${folderName}/${macName}/${s.src.backupName}/${item.rel}`;
+          if (settings.longPathHint && e.name !== "Changed" && inOneDrive.length > 180) {
+            reason += ". The full path may be longer than Windows allows (about 260 characters); shorter folder names fix that";
+          }
+          addIssue("failed", `${s.src.name}/${item.rel}`, reason);
+        }
+        state.filesCopied++;
+        state.bytesCopied = Math.max(state.bytesCopied, before + item.size);
+      }
+    }
+    if (oneDriveGone) {
+      return finish("failed", scanned.map(s => s.rep),
+        "The OneDrive folder disappeared during the backup (signed out of OneDrive?). The backup stopped. Sign in again, choose the OneDrive folder again if asked, then back up.");
+    }
+    if (stopped()) return finish("cancelled", scanned.map(s => s.rep));
+
+    // 3. Mirror deletions
+    if (settings.deletionPolicy === "mirror") {
+      state.phase = "cleaning";
+      state.currentItem = "";
+      progress();
+      for (const s of scanned) {
+        if (stopped()) break;
+        if (!s.active || s.rep.unreadable || s.rep.incomplete || !s.dest) continue;
+        state.sourceName = s.rep.name;
+        progress();
+        await mirror(s);
+      }
+    }
+
+    async function mirror(s) {
+      const files = [];
+      let listError = false;
+      async function walk(dir, prefix, parent) {
+        let entries = [];
+        try { for await (const e of dir.entries()) entries.push(e); }
+        catch { listError = true; return; }
+        for (const [name, h] of entries) {
+          const rel = prefix ? `${prefix}/${name}` : name;
+          if (h.kind === "directory") await walk(h, rel, dir);
+          else files.push({ rel, name, dir });
+        }
+      }
+      await walk(s.dest, "");
+      if (listError) { s.rep.note = "Removing deleted files was skipped: the backup folder could not be listed completely."; return; }
+      const orphans = files.filter(f => !s.seen.has(matchKey(f.rel)));
+      if (orphans.length > guardMinimum && orphans.length > files.length * guardShare) {
+        s.rep.note = `Removing deleted files was skipped: ${orphans.length} of ${files.length} backed-up files would go, which looks wrong. Check the folder, then remove them in OneDrive yourself if that is right.`;
+        return;
+      }
+      const touched = new Set();
+      for (const f of orphans) {
+        if (stopped()) return;
+        try {
+          await f.dir.removeEntry(f.name);
+          s.rep.deleted++;
+          if (removed.length < ISSUE_LIMIT) removed.push(`${s.src.name}/${f.rel}`);
+          const cut = f.rel.lastIndexOf("/");
+          if (cut > 0) touched.add(f.rel.slice(0, cut));
+        } catch (e) {
+          addIssue("failed", `${s.src.name}/${f.rel}`, "could not remove from backup: " + describe(e));
+        }
+      }
+      // Remove folders that became empty, deepest first.
+      for (const rel of [...touched].sort((a, b) => b.length - a.length)) {
+        let parts = rel.split("/");
+        while (parts.length) {
+          let parent = s.dest;
+          try {
+            for (const p of parts.slice(0, -1)) parent = await parent.getDirectoryHandle(p);
+            await parent.removeEntry(parts[parts.length - 1]); // fails when not empty: that is the check
+          } catch { break; }
+          parts = parts.slice(0, -1);
+        }
+      }
+    }
+
+    const reps = scanned.map(s => s.rep);
+    if (stopped()) return finish("cancelled", reps);
+    const readable = scanned.filter(s => s.active && !s.rep.unreadable);
+    let outcome = "success";
+    if (!readable.length && reps.some(r => r.unreadable)) outcome = "failed";
+    else if (reps.some(r => r.failed > 0 || r.unreadable || r.incomplete)) outcome = "partial";
+    state.phase = "finishing";
+    progress();
+    return finish(outcome, reps);
+  }
+
+  // ---- Restore: copy a backed-up folder into a folder the person picks ----
+  async function copyTree(from, to, onFile, signal) {
+    let copied = 0, failed = [];
+    async function walk(src, dst, prefix) {
+      for await (const [name, h] of src.entries()) {
+        if (signal && signal.aborted) return;
+        if (name === OWNER_FILE || name === LEGACY_OWNER_FILE) continue;
+        const rel = prefix ? `${prefix}/${name}` : name;
+        try {
+          if (h.kind === "directory") {
+            await walk(h, await dst.getDirectoryHandle(name, { create: true }), rel);
+          } else {
+            const file = await h.getFile();
+            const w = await (await dst.getFileHandle(name, { create: true })).createWritable();
+            await file.stream().pipeTo(w);
+            copied++;
+            onFile && onFile(rel);
+          }
+        } catch (e) { failed.push(`${rel}: ${describe(e)}`); }
+      }
+    }
+    await walk(from, to, "");
+    return { copied, failed };
+  }
+
+  /// A name not yet used in `dir`: "Documents", "Documents 2", ...
+  async function freeName(dir, name) {
+    const taken = new Set();
+    for await (const [n] of dir.entries()) taken.add(n.toLowerCase());
+    if (!taken.has(name.toLowerCase())) return name;
+    let i = 2;
+    while (taken.has(`${name} ${i}`.toLowerCase())) i++;
+    return `${name} ${i}`;
+  }
+
+  // ---- Checking what comes back from storage ----
+  // Every local file:// page in Chrome shares one storage area, so another
+  // HTML file on this computer can write to this tool's. Nothing read back is trusted:
+  // values of the wrong type or outside the allowed set are reset or dropped.
+  const OUTCOMES = new Set(["success", "partial", "failed", "cancelled"]);
+  const KINDS = new Set(["skipped", "failed"]);
+  const SCHEDULES = new Set(["manual", "hourly", "every6Hours", "daily"]);
+  const str = (v, max = 4096) => (typeof v === "string" ? v.slice(0, max) : "");
+  const int = (v, lo, hi, dflt) => (Number.isInteger(v) && v >= lo && v <= hi ? v : dflt);
+  const num = v => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : 0);
+  const bool = (v, dflt) => (typeof v === "boolean" ? v : dflt);
+  const iso = v => (typeof v === "string" && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : null);
+  const isDirHandle = h => !!h && typeof h === "object" && h.kind === "directory" &&
+    typeof h.getDirectoryHandle === "function" && typeof h.entries === "function" &&
+    (typeof FileSystemDirectoryHandle === "undefined" || h instanceof FileSystemDirectoryHandle);
+  const ID = /^[A-Za-z0-9-]{1,64}$/;
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  function cleanSchedule(raw, d) {
+    const sch = raw && typeof raw === "object" ? raw : {};
+    const kind = SCHEDULES.has(sch.kind) ? sch.kind : d.kind;
+    let times = (Array.isArray(sch.times) ? sch.times : [])
+      .filter(t => t && Number.isInteger(t.hour) && Number.isInteger(t.minute) && t.hour >= 0 && t.hour <= 23 && t.minute >= 0 && t.minute <= 59)
+      .map(t => ({ hour: t.hour, minute: t.minute }));
+    if (!times.length && Number.isInteger(sch.hour)) times = [{ hour: int(sch.hour, 0, 23, 13), minute: int(sch.minute, 0, 59, 0) }];
+    if (!times.length) times = d.times.map(t => ({ ...t }));
+    const seen = new Set();
+    times = times.filter(t => { const k = t.hour * 60 + t.minute; if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => a.hour * 60 + a.minute - (b.hour * 60 + b.minute)).slice(0, 6);
+    let days = (Array.isArray(sch.days) ? sch.days : []).filter(x => Number.isInteger(x) && x >= 0 && x <= 6);
+    days = [...new Set(days)].sort();
+    if (!days.length) days = [0, 1, 2, 3, 4, 5, 6];
+    // When this schedule was set: scheduled times before it are never "missed".
+    const since = typeof sch.since === "string" && !Number.isNaN(Date.parse(sch.since)) ? new Date(sch.since).toISOString() : null;
+    return { kind, times, days, since };
+  }
+
+  const DEFAULT_SCHEDULE = { kind: "daily", times: [{ hour: 13, minute: 0 }], days: [0, 1, 2, 3, 4, 5, 6] };
+
+  /// One dashboard (a backup job). `names` and `ids` are shared across all
+  /// dashboards so no two folders ever back up into the same OneDrive folder.
+  function cleanDashboard(raw, index, names, ids) {
+    const x = raw && typeof raw === "object" ? raw : {};
+    const id = ID.test(str(x.id)) && !ids.has(x.id) ? x.id : `dash-${index + 1}-${Math.random().toString(36).slice(2, 8)}`;
+    ids.add(id);
+    const sources = [];
+    for (const src of Array.isArray(x.sources) ? x.sources.slice(0, 50) : []) {
+      if (!src || typeof src !== "object" || !ID.test(str(src.id)) || ids.has(src.id)) continue;
+      ids.add(src.id);
+      const base = safeName(str(src.backupName, 255), "Folder");
+      let backupName = base, n = 2;
+      while (names.has(backupName.toLowerCase())) backupName = `${base} ${n++}`;
+      names.add(backupName.toLowerCase());
+      sources.push({ id: src.id, name: str(src.name, 255) || backupName, backupName, enabled: bool(src.enabled, true),
+                     handle: isDirHandle(src.handle) ? src.handle : null });
+    }
+    return {
+      id,
+      name: str(x.name, 60).trim() || `Backup ${index + 1}`,
+      sources,
+      oneDrive: isDirHandle(x.oneDrive) ? x.oneDrive : null,
+      backupFolderName: safeName(str(x.backupFolderName, 255), "Mac Backup"),
+      computerName: safeName(str(x.computerName, 255), "My Mac"),
+      deletionPolicy: x.deletionPolicy === "mirror" ? "mirror" : "keep",
+      excludes: Array.isArray(x.excludes) ? x.excludes.filter(e => typeof e === "string").slice(0, 200).map(e => e.slice(0, 200)) : DEFAULT_EXCLUDES.slice(),
+      skipHidden: bool(x.skipHidden, false),
+      schedule: cleanSchedule(x.schedule, DEFAULT_SCHEDULE),
+    };
+  }
+
+  /// The whole stored state: dashboards plus settings shared by all of them.
+  /// A single-job store from earlier versions ({sources, oneDrive, ...}) becomes dashboard 1.
+  /// "mac" or "windows", from the browser's own report of its platform.
+  function detectOS(nav) {
+    const p = (nav && (nav.userAgentData?.platform || nav.platform || nav.userAgent)) || "";
+    return /win/i.test(p) ? "windows" : "mac";
+  }
+
+  function cleanApp(raw, newID, detectedOS = "mac") {
+    const r = raw && typeof raw === "object" ? raw : {};
+    const legacy = !Array.isArray(r.dashboards) && (Array.isArray(r.sources) || r.oneDrive || r.schedule);
+    const list = Array.isArray(r.dashboards) ? r.dashboards.slice(0, 20) : legacy ? [{ ...r, name: "My backup" }] : [];
+    const names = new Set(), ids = new Set();
+    const dashboards = list.map((d, i) => cleanDashboard(d, i, names, ids));
+    if (!dashboards.length) dashboards.push(cleanDashboard({ name: "My backup" }, 0, names, ids));
+    const g = r.general && typeof r.general === "object" ? r.general : r;
+    return {
+      version: 2,
+      installID: UUID.test(str(r.installID)) ? r.installID : newID,
+      general: { keepAwake: bool(g.keepAwake, true), rememberFolders: bool(g.rememberFolders, true), keepFileNames: bool(g.keepFileNames, true),
+                 os: g.os === "windows" || g.os === "mac" ? g.os : detectedOS },
+      dashboards,
+      activeId: dashboards.some(d => d.id === r.activeId) ? r.activeId : dashboards[0].id,
+    };
+  }
+
+  /// History per dashboard: { dashboardId: [runs] }. An old flat list belongs to `firstId`.
+  function cleanHistoryMap(raw, dashboardIds, firstId) {
+    const out = {};
+    for (const id of dashboardIds) out[id] = [];
+    if (Array.isArray(raw)) { out[firstId] = cleanHistory(raw); return out; }
+    if (raw && typeof raw === "object") for (const id of dashboardIds) out[id] = cleanHistory(raw[id]);
+    return out;
+  }
+
+  function cleanSettings(raw, defaults) {
+    const d = defaults;
+    if (!raw || typeof raw !== "object") return d;
+    const sources = [];
+    const names = new Set();
+    for (const x of Array.isArray(raw.sources) ? raw.sources.slice(0, 50) : []) {
+      if (!x || typeof x !== "object" || !ID.test(str(x.id))) continue;
+      let backupName = safeName(str(x.backupName, 255), "Folder");
+      while (names.has(backupName.toLowerCase())) backupName += " 2";
+      names.add(backupName.toLowerCase());
+      sources.push({ id: x.id, name: str(x.name, 255) || backupName, backupName, enabled: bool(x.enabled, true),
+                     handle: isDirHandle(x.handle) ? x.handle : null });
+    }
+    const sch = raw.schedule && typeof raw.schedule === "object" ? raw.schedule : {};
+    return {
+      sources,
+      oneDrive: isDirHandle(raw.oneDrive) ? raw.oneDrive : null,
+      backupFolderName: safeName(str(raw.backupFolderName, 255), "Mac Backup"),
+      computerName: safeName(str(raw.computerName, 255), "My Mac"),
+      deletionPolicy: raw.deletionPolicy === "mirror" ? "mirror" : "keep",
+      excludes: Array.isArray(raw.excludes) ? raw.excludes.filter(x => typeof x === "string").slice(0, 200).map(x => x.slice(0, 200)) : d.excludes,
+      skipHidden: bool(raw.skipHidden, false),
+      schedule: { kind: SCHEDULES.has(sch.kind) ? sch.kind : d.schedule.kind,
+                  hour: int(sch.hour, 0, 23, d.schedule.hour), minute: int(sch.minute, 0, 59, d.schedule.minute) },
+      keepAwake: bool(raw.keepAwake, true),
+      rememberFolders: bool(raw.rememberFolders, true),
+      keepFileNames: bool(raw.keepFileNames, true),
+      installID: UUID.test(str(raw.installID)) ? raw.installID : d.installID,
+    };
+  }
+
+  function cleanReport(r) {
+    if (!r || typeof r !== "object" || !OUTCOMES.has(r.outcome)) return null;
+    const started = iso(r.started), finished = iso(r.finished);
+    if (!started || !finished || !ID.test(str(r.id))) return null;
+    const sources = (Array.isArray(r.sources) ? r.sources.slice(0, 50) : []).filter(x => x && typeof x === "object").map(x => ({
+      name: str(x.name, 255), path: str(x.path, 255), filesSeen: num(x.filesSeen), copied: num(x.copied), unchanged: num(x.unchanged),
+      skipped: num(x.skipped), failed: num(x.failed), deleted: num(x.deleted), bytesCopied: num(x.bytesCopied),
+      unreadable: x.unreadable === true, incomplete: x.incomplete === true, note: str(x.note, 1000) || null,
+    }));
+    const issues = (Array.isArray(r.issues) ? r.issues.slice(0, ISSUE_LIMIT) : [])
+      .filter(i => i && KINDS.has(i.kind)).map(i => ({ kind: i.kind, path: str(i.path, 2048), reason: str(i.reason, 1000) }));
+    return {
+      id: r.id, started, finished, outcome: r.outcome, sources, issues, issueCount: num(r.issueCount),
+      message: str(r.message, 2000) || null, removed: (Array.isArray(r.removed) ? r.removed.slice(0, ISSUE_LIMIT) : []).filter(x => typeof x === "string").map(x => x.slice(0, 2048)),
+      namesHidden: r.namesHidden === true, selection: r.selection === true,
+      otherOwner: str(r.otherOwner, 255) || undefined, trigger: ["scheduled", "manual", "queued"].includes(r.trigger) ? r.trigger : undefined,
+    };
+  }
+
+  const cleanHistory = list => (Array.isArray(list) ? list.slice(0, 100).map(cleanReport).filter(Boolean) : []);
+
+  /// For "Keep file names in history" off: keep the top folder and the reason only.
+  function withoutFileNames(r) {
+    const top = p => (p.split("/")[0] || "") + "/…";
+    return { ...r, issues: r.issues.map(i => ({ ...i, path: top(i.path) })), removed: [],
+             sources: r.sources.map(x => ({ ...x })), namesHidden: true };
+  }
+
+  function logText(r) {
+    const lines = ["OneDrive Backup log", `Started:  ${r.started}`, `Finished: ${r.finished}`, `Outcome:  ${r.outcome}`];
+    if (r.message) lines.push(`Note:     ${r.message}`);
+    lines.push("");
+    for (const s of r.sources) {
+      lines.push(`${s.name}`);
+      lines.push(`  seen ${s.filesSeen}, copied ${s.copied}, unchanged ${s.unchanged}, skipped ${s.skipped}, failed ${s.failed}, removed ${s.deleted}, bytes copied ${s.bytesCopied}`);
+      if (s.note) lines.push(`  ${s.note}`);
+    }
+    if (r.removed && r.removed.length) {
+      lines.push("", `Removed from the backup because they were deleted on this computer (first ${r.removed.length}):`);
+      r.removed.forEach(p => lines.push(`  ${p}`));
+    }
+    if (r.issues.length) {
+      lines.push("", `Issues (${r.issueCount} total, first ${r.issues.length} listed):`);
+      r.issues.forEach(i => lines.push(`  [${i.kind}] ${i.path}: ${i.reason}`));
+    }
+    return lines.join("\n") + "\n";
+  }
+
+  return { DEFAULT_EXCLUDES, DEFAULT_FOLDERS, OWNER_FILE, LEGACY_OWNER_FILE, nameProblem, pathProblem, safeName, isSharedLibraryName, isOneDriveFolderName,
+           makeExcluder, matchKey, nextRun, isDue, runBackup, checkOwner, claimOwner, copyTree, freeName, logText, describe,
+           cleanSettings, cleanHistory, cleanReport, withoutFileNames, OUTCOMES,
+           cleanApp, cleanDashboard, cleanSchedule, cleanHistoryMap, scheduleTimes, DEFAULT_SCHEDULE, detectOS, WINDOWS_EXCLUDES,
+           lastFullBackup, dueDashboards, nextFreeTime, scheduleBase, scheduleStatus };
+})();
+
+</script>
+<script>
+const BRAND = Object.freeze({ ...{"name":"OneDrive Backup","title":"OneDrive Backup · arcmac","short":"arcmac OneDrive Backup","file":"arcmac-onedrive-backup","fileName":"arcmac-onedrive-backup.html","maker":"arcmac","site":"https://arcmac.app","siteLabel":"arcmac.app","contact":"support@arcmac.app","logHeader":"OneDrive Backup by arcmac.app · support@arcmac.app"}, logo: p => "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" role=\"img\" aria-label=\"arcmac\">\n<defs>\n<linearGradient id=\"@@t\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1a1e29\"/><stop offset=\"1\" stop-color=\"#07080c\"/></linearGradient>\n<linearGradient id=\"@@r\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6fe7ff\"/><stop offset=\"1\" stop-color=\"#2b6cff\"/></linearGradient>\n<radialGradient id=\"@@h\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#2f8cff\" stop-opacity=\".35\"/><stop offset=\"1\" stop-color=\"#2f8cff\" stop-opacity=\"0\"/></radialGradient>\n<filter id=\"@@g\" x=\"-30%\" y=\"-30%\" width=\"160%\" height=\"160%\"><feGaussianBlur stdDeviation=\"5\" result=\"b\"/><feMerge><feMergeNode in=\"b\"/><feMergeNode in=\"SourceGraphic\"/></feMerge></filter>\n</defs>\n<rect x=\"8\" y=\"8\" width=\"240\" height=\"240\" rx=\"56\" fill=\"url(#@@t)\"/>\n<rect x=\"8.5\" y=\"8.5\" width=\"239\" height=\"239\" rx=\"55.5\" fill=\"none\" stroke=\"#ffffff\" stroke-opacity=\".08\"/>\n<circle cx=\"128\" cy=\"128\" r=\"96\" fill=\"url(#@@h)\"/>\n<g fill=\"none\" stroke=\"url(#@@r)\" stroke-linecap=\"round\" filter=\"url(#@@g)\">\n<circle cx=\"128\" cy=\"128\" r=\"86\" stroke-width=\"9\" stroke-dasharray=\"104 31\" transform=\"rotate(-80 128 128)\"/>\n<circle cx=\"128\" cy=\"128\" r=\"66\" stroke-width=\"5\" stroke-dasharray=\"58 20 18 20\" stroke-opacity=\".8\" transform=\"rotate(35 128 128)\"/>\n</g>\n<g fill=\"none\" stroke=\"#eef8ff\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\" filter=\"url(#@@g)\">\n<path d=\"M98 168 L128 86 L158 168\"/><path d=\"M109 140 H147\"/>\n</g>\n</svg>".replaceAll("@@", p) });
+// ---- OneDrive Backup: the page ----
+"use strict";
+
+(() => {
+  const $ = sel => document.querySelector(sel);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fmtBytes = n => {
+    if (!n) return "0 bytes";
+    const u = ["bytes", "KB", "MB", "GB", "TB"];
+    let i = 0, v = n;
+    while (v >= 1000 && i < u.length - 1) { v /= 1000; i++; }
+    return `${v < 10 && i ? v.toFixed(1) : Math.round(v)} ${u[i]}`;
+  };
+  const fmtNum = n => (n ?? 0).toLocaleString();
+  const fmtDur = s => {
+    s = Math.max(1, Math.round(s));
+    if (s < 60) return `${s} s`;
+    if (s < 3600) return `${Math.floor(s / 60)} min ${s % 60 ? (s % 60) + " s" : ""}`.trim();
+    return `${Math.floor(s / 3600)} hr ${Math.round((s % 3600) / 60)} min`;
+  };
+  const fmtWhen = value => {
+    const d = new Date(value), now = new Date();
+    const time = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const diff = Math.round((day(d) - day(now)) / 86400e3);
+    if (diff === 0) return `Today at ${time}`;
+    if (diff === -1) return `Yesterday at ${time}`;
+    if (diff === 1) return `Tomorrow at ${time}`;
+    return `${d.toLocaleDateString([], { weekday: diff > 1 && diff < 7 ? "long" : undefined, day: "numeric", month: "short" })} at ${time}`;
+  };
+  const lowerFirst = t => t.replace(/^./, c => c.toLowerCase());
+  const pad = n => String(Number(n) | 0).padStart(2, "0");
+  const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  // ---- Storage: IndexedDB keeps dashboards, folder handles, and history ----
+  const DB_NAME = "onedrive-backup";
+  const OLD_DB_NAME = "kosha-web"; // this page's earlier storage name
+  const DB = {
+    db: null,
+    open(name = DB_NAME) {
+      return new Promise((res, rej) => {
+        const r = indexedDB.open(name, 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("kv");
+        r.onsuccess = () => { this.db = r.result; res(); };
+        r.onerror = () => rej(r.error);
+      });
+    },
+    req(mode, fn) {
+      return new Promise((res, rej) => {
+        const t = this.db.transaction("kv", mode);
+        const r = fn(t.objectStore("kv"));
+        t.oncomplete = () => res(r && r.result);
+        t.onerror = () => rej(t.error);
+      });
+    },
+    get(key) { return this.req("readonly", kv => kv.get(key)); },
+    set(key, value) { return this.req("readwrite", kv => kv.put(value, key)); },
+    del(key) { return this.req("readwrite", kv => kv.delete(key)); },
+  };
+
+  /// Copies what the earlier storage name held into the current one, once, then removes the old one.
+  async function moveOldStorage() {
+    const current = DB.db;
+    const found = {};
+    try {
+      await DB.open(OLD_DB_NAME);
+      for (const key of ["app", "history2", "settings", "history", "alive"]) {
+        const v = await DB.get(key);
+        if (v !== undefined) found[key] = v;
+      }
+      DB.db.close();
+    } catch { /* nothing to move */ }
+    DB.db = current;
+    for (const [k, v] of Object.entries(found)) await DB.set(k, v);
+    indexedDB.deleteDatabase(OLD_DB_NAME);
+  }
+
+  // ---- Mac or Windows: the words and defaults that differ ----
+  const TERMS = {
+    mac: {
+      label: "Mac", computer: "Mac", thisComputer: "this Mac", files: "Finder", multi: "⌘-click",
+      home: "your home folder (⇧⌘H in Finder)", videosLabel: "Movies",
+      defFolder: "Mac Backup", defComputer: "My Mac", placeholder: "for example GDLT564",
+      odHint: "Pick OneDrive-&lt;your organisation&gt;. In the dialog press ⇧⌘G, type ~/Library/CloudStorage and press Return.",
+      macApp: true,
+    },
+    windows: {
+      label: "Windows", computer: "PC", thisComputer: "this PC", files: "File Explorer", multi: "Ctrl-click",
+      home: "your user folder (type %UserProfile% in File Explorer's address bar)", videosLabel: "Videos",
+      defFolder: "PC Backup", defComputer: "My PC", placeholder: "for example DESKTOP-4K2Q7",
+      odHint: "Pick “OneDrive - &lt;your organisation&gt;”. In the dialog, type %UserProfile% in the address bar and press Enter; it's usually C:\\Users\\&lt;you&gt;\\OneDrive - &lt;organisation&gt;.",
+      macApp: false,
+    },
+  };
+  const T = () => TERMS[app.data?.general?.os] || TERMS.mac;
+  const fallbacks = () => ({ fallbackFolder: T().defFolder, fallbackComputer: T().defComputer });
+
+  /// Switch Mac/Windows. Dashboards still on the other system's default names
+  /// take this system's defaults; Windows housekeeping files are left out.
+  async function setOS(os) {
+    const from = T(), to = TERMS[os];
+    if (!to || to === from) return;
+    app.data.general.os = os;
+    const kept = [];
+    for (const d of dashes()) {
+      // A dashboard that has backed up keeps its names: changing them would
+      // start a full new copy somewhere else in OneDrive.
+      if (historyOf(d.id).length) {
+        if (d.backupFolderName === from.defFolder || d.computerName === from.defComputer) kept.push(d.name);
+      } else {
+        if (d.backupFolderName === from.defFolder) d.backupFolderName = to.defFolder;
+        if (d.computerName === from.defComputer) d.computerName = to.defComputer;
+      }
+      if (os === "windows") for (const x of Engine.WINDOWS_EXCLUDES) if (!d.excludes.includes(x)) d.excludes.push(x);
+    }
+    await save();
+    app.notice = `Set up for ${to.label}. Instructions now use ${to.files}, and new dashboards default to “${to.defFolder}”.` +
+      (kept.length ? ` ${kept.map(n => `"${n}"`).join(", ")} kept ${kept.length === 1 ? "its" : "their"} folder names, because ${kept.length === 1 ? "it has" : "they have"} backed up there already.` : "");
+    render();
+  }
+
+  /// An outcome safe to use as a CSS class: only the four known values.
+  const oc = o => (Engine.OUTCOMES.has(o) ? o : "");
+
+  const app = {
+    data: null,          // { installID, general, dashboards, activeId }
+    history: {},         // dashboardId -> [runs], newest first
+    perms: new Map(),    // "od:<dashId>" or source id -> "granted" | "prompt" | "denied"
+    view: "home",        // "home" | "dash" | "general"
+    page: "overview",    // inside a dashboard: overview | folders | history | settings
+    running: null,       // { dashId, trigger, only }
+    queue: [],           // waiting runs, same shape
+    progress: null,
+    abort: null,
+    notice: null,
+    speed: 0,
+    samples: [],
+    selectedRun: {},
+    selected: new Set(), // folder ids ticked on the Folders page
+    restoring: false,
+  };
+
+  const dashes = () => app.data.dashboards;
+  const dash = id => dashes().find(d => d.id === (id ?? app.data.activeId)) || dashes()[0];
+  const historyOf = id => app.history[id] || (app.history[id] = []);
+  const lastReport = id => historyOf(id)[0];
+  const lastGood = id => historyOf(id).find(r => r.outcome === "success" || r.outcome === "partial");
+  /// For the schedule: the last full backup ("Back Up Selected" runs don't count).
+  const lastFull = id => Engine.lastFullBackup(historyOf(id));
+  const isRunning = id => app.running?.dashId === id;
+  const isQueued = id => app.queue.some(q => q.dashId === id);
+  /// Every schedule change restarts its count from now: a time that already passed today waits for its next turn.
+  const setSchedule = (d, changes) => {
+    d.schedule = Engine.cleanSchedule({ ...d.schedule, ...changes, since: new Date().toISOString() }, Engine.DEFAULT_SCHEDULE);
+  };
+  const statusOf = d => Engine.scheduleStatus(d, historyOf(d.id), new Date(), { needsAccess: needsAccess(d), busy: isRunning(d.id) || isQueued(d.id) });
+  const statusLine = d => {
+    const st = statusOf(d);
+    return st.text ? `<div class="sched ${esc(st.state)}" data-sched="${esc(d.id)}">${esc(st.text)}</div>` : "";
+  };
+
+  const settingsFor = d => ({ ...d, installID: app.data.installID, ...fallbacks(),
+                              macAppHint: T().macApp, longPathHint: app.data.general.os === "windows" });
+
+  /// With "Remember folders" off, folder handles stay in this tab's memory only:
+  /// other local pages (which share Chrome's file:// storage) never see them.
+  const save = () => {
+    const g = app.data.general;
+    const stored = g.rememberFolders ? app.data : {
+      ...app.data,
+      dashboards: dashes().map(d => ({ ...d, oneDrive: null, sources: d.sources.map(x => ({ ...x, handle: null })) })),
+    };
+    return DB.set("app", stored).catch(e => setNotice(`Could not save settings: ${e.message}`));
+  };
+  const saveHistory = () => {
+    const out = {};
+    for (const d of dashes()) out[d.id] = historyOf(d.id).slice(0, 100);
+    return DB.set("history2", out);
+  };
+  function setNotice(text) { app.notice = text; render(); }
+
+  // ---- Permissions ----
+  async function queryPerm(handle, mode) {
+    try { return await handle.queryPermission({ mode }); } catch { return "denied"; }
+  }
+  async function refreshPerms() {
+    for (const d of dashes()) {
+      if (d.oneDrive) app.perms.set(`od:${d.id}`, await queryPerm(d.oneDrive, "readwrite"));
+      for (const src of d.sources) app.perms.set(src.id, src.handle ? await queryPerm(src.handle, "read") : "denied");
+    }
+  }
+  const needsAccess = d => (d.oneDrive && app.perms.get(`od:${d.id}`) !== "granted") ||
+    d.sources.some(src => src.enabled && app.perms.get(src.id) !== "granted");
+  const anyNeedsAccess = () => dashes().some(d => (d.oneDrive || d.sources.length) && needsAccess(d));
+
+  /// Must run inside a click: Chrome only shows permission prompts after a user action.
+  async function requestAccess(list = dashes()) {
+    const ask = async (key, handle, mode) => {
+      if (app.perms.get(key) === "granted") return;
+      try { app.perms.set(key, await handle.requestPermission({ mode })); } catch { app.perms.set(key, "prompt"); }
+    };
+    for (const d of list) {
+      if (d.oneDrive) await ask(`od:${d.id}`, d.oneDrive, "readwrite");
+      for (const src of d.sources.filter(x => x.enabled && x.handle)) await ask(src.id, src.handle, "read");
+    }
+    render();
+    if (list.some(needsAccess)) {
+      setNotice(`Some folders still need access. Use the Allow button next to each one under Folders. If Chrome won't re-open Desktop, Documents or Downloads, remove it and drag it in from ${T().files} again.`);
+    }
+  }
+
+  // ---- Dashboards ----
+  async function newDashboard() {
+    const base = dash();
+    const n = dashes().length + 1;
+    const d = Engine.cleanDashboard({
+      id: crypto.randomUUID(), name: `Backup ${n}`, oneDrive: base?.oneDrive || null,
+      backupFolderName: base?.backupFolderName, computerName: base?.computerName,
+    }, n - 1, new Set(), new Set(dashes().flatMap(x => [x.id, ...x.sources.map(s => s.id)])));
+    if (base?.oneDrive) app.perms.set(`od:${d.id}`, app.perms.get(`od:${base.id}`) || "prompt");
+    setSchedule(d, {});
+    dashes().push(d);
+    app.data.activeId = d.id;
+    app.history[d.id] = [];
+    app.view = "dash";
+    app.page = "settings";
+    app.selected.clear();
+    await save();
+    app.notice = "New dashboard. Give it a name and a schedule here, then add its folders under Folders.";
+    render();
+    $("#f-name")?.focus();
+  }
+
+  async function deleteDashboard(id) {
+    const d = dash(id);
+    if (dashes().length === 1) { setNotice("Keep at least one dashboard. Remove its folders instead."); return; }
+    if (isRunning(id) || isQueued(id)) { setNotice("Wait for this dashboard's backup to finish first."); return; }
+    if (!confirm(`Delete the dashboard "${d.name}" and its history? Its backup in OneDrive is not touched.`)) return;
+    app.data.dashboards = dashes().filter(x => x.id !== id);
+    delete app.history[id];
+    app.data.activeId = dashes()[0].id;
+    app.view = "home";
+    await save();
+    await saveHistory();
+    render();
+  }
+
+  function openDash(id, page = "overview") {
+    app.data.activeId = id;
+    app.view = "dash";
+    app.page = page;
+    app.selected.clear();
+    save();
+    render();
+  }
+
+  // ---- Folders ----
+  const takenBackupNames = () => new Set(dashes().flatMap(d => d.sources.map(s => s.backupName.toLowerCase())));
+
+  async function addSourceHandle(handle) {
+    const d = dash();
+    // A folder listed from an earlier visit without its handle ("Remember folders" off): reattach it.
+    const waiting = d.sources.find(x => !x.handle && x.name.toLowerCase() === handle.name.toLowerCase());
+    if (waiting) {
+      waiting.handle = handle;
+      app.perms.set(waiting.id, await queryPerm(handle, "read"));
+      return `${handle.name} is back`;
+    }
+    for (const other of dashes()) {
+      for (const src of other.sources) {
+        if (src.handle && await src.handle.isSameEntry(handle).catch(() => false)) {
+          return other.id === d.id ? `${handle.name} is already in this dashboard` : `${handle.name} is already in the dashboard "${other.name}"`;
+        }
+      }
+    }
+    if (Engine.isSharedLibraryName(handle.name) || Engine.isOneDriveFolderName(handle.name)) {
+      return `${handle.name} is a OneDrive folder; OneDrive syncs it already`;
+    }
+    const taken = takenBackupNames();
+    const base = Engine.safeName(handle.name, "Folder");
+    let backupName = base, n = 2;
+    while (taken.has(backupName.toLowerCase())) backupName = `${base} ${n++}`;
+    const id = crypto.randomUUID();
+    d.sources.push({ id, name: handle.name, backupName, enabled: true, handle });
+    app.perms.set(id, await queryPerm(handle, "read"));
+    return null;
+  }
+
+  async function addHandles(handles) {
+    const problems = [];
+    let added = 0;
+    for (const h of handles) {
+      const p = await addSourceHandle(h);
+      if (p) problems.push(p); else added++;
+    }
+    await save();
+    app.notice = problems.length ? `${added ? `Added ${added}. ` : ""}${problems.join("; ")}.` : null;
+    render();
+  }
+
+  async function pickSource(startIn = "documents") {
+    try {
+      const h = await window.showDirectoryPicker({ id: `odb-source-${startIn}`, mode: "read", startIn });
+      await addHandles([h]);
+    } catch (e) {
+      if (e.name !== "AbortError") setNotice(`Could not add the folder: ${Engine.describe(e)}`);
+    }
+  }
+
+  async function pickOneDrive() {
+    const d = dash();
+    try {
+      const h = await window.showDirectoryPicker({ id: "odb-onedrive", mode: "readwrite" });
+      if (Engine.isSharedLibraryName(h.name)) {
+        setNotice(`"${h.name}" is a shared SharePoint library that colleagues can open. Pick your own OneDrive folder, the one named OneDrive-<your organisation>.`);
+        return;
+      }
+      if (!Engine.isOneDriveFolderName(h.name) &&
+          !confirm(`"${h.name}" does not look like a OneDrive folder. Nothing copied there is uploaded unless OneDrive syncs it. Use it anyway?`)) return;
+      d.oneDrive = h;
+      app.perms.set(`od:${d.id}`, await queryPerm(h, "readwrite"));
+      await save();
+      app.notice = null;
+      render();
+    } catch (e) {
+      if (e.name !== "AbortError") setNotice(`Could not use that folder: ${Engine.describe(e)}`);
+    }
+  }
+
+  async function bulk(action, target) {
+    const d = dash();
+    const picked = d.sources.filter(s => app.selected.has(s.id));
+    if (!picked.length) return;
+    if (action === "on" || action === "off") picked.forEach(s => { s.enabled = action === "on"; });
+    if (action === "remove") {
+      if (!confirm(`Stop backing up ${picked.length === 1 ? picked[0].name : `${picked.length} folders`}? What is already in OneDrive stays.`)) return;
+      d.sources = d.sources.filter(s => !app.selected.has(s.id));
+    }
+    if (action === "move") {
+      const to = dash(target);
+      if (!to || to.id === d.id) return;
+      if (isRunning(d.id) || isRunning(to.id)) { setNotice("Wait for the running backup to finish before moving folders."); return; }
+      d.sources = d.sources.filter(s => !app.selected.has(s.id));
+      to.sources.push(...picked);
+      app.notice = `Moved ${picked.length === 1 ? picked[0].name : `${picked.length} folders`} to "${to.name}". Their OneDrive folder stays the same.`;
+    }
+    if (action === "backup") {
+      app.selected.clear();
+      startBackup(d.id, "manual", picked.map(s => s.id));
+      return;
+    }
+    app.selected.clear();
+    await save();
+    render();
+  }
+
+  // ---- Backup, one dashboard at a time ----
+  let wakeLock = null;
+  async function holdAwake(on) {
+    try {
+      if (on && app.data.general.keepAwake && "wakeLock" in navigator && document.visibilityState === "visible") {
+        wakeLock = await navigator.wakeLock.request("screen");
+      } else if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch { /* not allowed here: fine */ }
+  }
+
+  async function startBackup(dashId, trigger = "manual", only = null) {
+    const d = dash(dashId);
+    if (!d) return;
+    if (trigger === "manual") await requestAccess([d]);
+    if (app.running) {
+      if (!isRunning(dashId) && !isQueued(dashId)) app.queue.push({ dashId, trigger, only });
+      trigger === "manual" ? render() : renderBackground();
+      return;
+    }
+    app.running = { dashId, trigger, only };
+    app.progress = { phase: "preparing" };
+    app.samples = [];
+    app.speed = 0;
+    app.abort = new AbortController();
+    trigger === "manual" ? render() : renderBackground();
+    holdAwake(true);
+    // "Back Up Selected": the same dashboard with only the ticked folders switched on, not saved.
+    const settings = settingsFor(only ? { ...d, sources: d.sources.map(s => ({ ...s, enabled: only.includes(s.id) })) } : d);
+    let report;
+    try {
+      report = await Engine.runBackup(settings, {
+        signal: app.abort.signal,
+        onProgress: p => { app.progress = p; scheduleProgressPaint(); },
+        canRead: async src => (await queryPerm(src.handle, "read")) === "granted",
+      });
+    } catch (e) {
+      report = { id: crypto.randomUUID(), started: new Date().toISOString(), finished: new Date().toISOString(), outcome: "failed",
+                 sources: [], issues: [], issueCount: 0, removed: [], message: `Unexpected error: ${Engine.describe(e)}` };
+    }
+    report.trigger = trigger;
+    if (only) report.selection = true;
+    if (!app.data.general.keepFileNames) report = Engine.withoutFileNames(report);
+    app.running = null;
+    app.abort = null;
+    holdAwake(false);
+    if (dash(dashId)) {
+      historyOf(dashId).unshift(report);
+      app.selectedRun[dashId] = report.id;
+      await saveHistory();
+      if (report.outcome === "failed" && app.data.activeId === dashId) app.notice = `${d.name}: ${report.message}`;
+      notifyDone(d, report, trigger);
+    }
+    trigger === "manual" && !app.queue.length ? render() : renderBackground();
+    const next = app.queue.shift();
+    if (next) startBackup(next.dashId, next.trigger === "manual" ? "queued" : next.trigger, next.only);
+  }
+
+  function stopBackup(dashId) {
+    if (isRunning(dashId)) app.abort?.abort();
+    else { app.queue = app.queue.filter(q => q.dashId !== dashId); render(); }
+  }
+
+  function notifyDone(d, r, trigger) {
+    const copied = r.sources.reduce((a, s) => a + s.copied, 0);
+    document.title = `${BRAND.title} · ${outcomeTitle(r.outcome)}`;
+    if (trigger === "manual" || !("Notification" in window) || Notification.permission !== "granted") return;
+    if (r.outcome === "success" && copied === 0) return;
+    try { new Notification(`${BRAND.short} · ${d.name}: ${outcomeTitle(r.outcome)}`, { body: r.message || `${fmtNum(copied)} files copied to OneDrive.` }); } catch {}
+  }
+
+  let paintQueued = false;
+  function scheduleProgressPaint() {
+    if (paintQueued) return;
+    paintQueued = true;
+    requestAnimationFrame(() => {
+      paintQueued = false;
+      const now = performance.now();
+      app.samples.push([now, app.progress.bytesCopied || 0]);
+      app.samples = app.samples.filter(([t]) => now - t < 5000);
+      const [t0, b0] = app.samples[0];
+      if (now - t0 > 500) app.speed = ((app.progress.bytesCopied || 0) - b0) / ((now - t0) / 1000);
+      paintProgress();
+    });
+  }
+
+  // ---- Schedule: runs while this tab is open ----
+  // A heartbeat each minute shows later whether the tab was closed or put to
+  // sleep by Chrome (Memory Saver / Energy Saver), so missed backups are not silent.
+  const beat = () => DB.set("alive", Date.now()).catch(() => {});
+  const scheduled = () => dashes().some(d => d.schedule.kind !== "manual" && historyOf(d.id).length);
+
+  async function sleepCheck() {
+    const last = await DB.get("alive").catch(() => null);
+    if (!last || !scheduled()) return;
+    if (document.wasDiscarded) {
+      app.notice = `Chrome put this tab to sleep at ${lowerFirst(fmtWhen(last))} to save memory, so scheduled backups did not run. To prevent it, add this page under Chrome Settings › Performance › "Always keep these sites active", or keep the tab in its own window.`;
+    } else if (Date.now() - last > 2 * 3600e3) {
+      app.notice = `OneDrive Backup was not running from ${fmtWhen(last)} until now (tab closed, ${T().computer} off, or Chrome put the tab to sleep). Backups only run while this tab is open.`;
+    }
+  }
+
+  async function tick() {
+    beat();
+    await refreshPerms();
+    const due = Engine.dueDashboards(dashes(), historyOf, new Date(), id => isRunning(id) || isQueued(id));
+    const blocked = [];
+    for (const id of due) {
+      const d = dash(id);
+      if (needsAccess(d)) blocked.push(d.name);
+      else startBackup(d.id, "scheduled");
+    }
+    for (const el of document.querySelectorAll("[data-sched]")) {
+      const d = dash(el.dataset.sched);
+      if (!d) continue;
+      const st = statusOf(d);
+      el.textContent = st.text;
+      el.className = `sched ${st.state}`;
+    }
+    if (blocked.length) {
+      app.notice = `A scheduled backup is due for ${blocked.map(n => `"${n}"`).join(", ")}, but Chrome needs you to allow access to the folders again. Click Allow Access.`;
+      renderBackground();
+    }
+  }
+
+  // ---- Restore ----
+  async function restore() {
+    if (app.restoring) return;
+    const d = dash();
+    try {
+      const from = await window.showDirectoryPicker({ id: "odb-restore-from", mode: "read", startIn: d.oneDrive || "documents" });
+      setNotice(`Now pick where to put "${from.name}". Chrome won't let you pick Desktop, Documents or Downloads themselves, so pick or create a folder inside one of them.`);
+      const to = await window.showDirectoryPicker({ id: "odb-restore-to", mode: "readwrite", startIn: "desktop" });
+      app.restoring = true;
+      const name = await Engine.freeName(to, from.name);
+      setNotice(`Restoring "${from.name}" into ${to.name}/${name}… Online-only files download first, so big folders take a while.`);
+      const target = await to.getDirectoryHandle(name, { create: true });
+      const res = await Engine.copyTree(from, target, rel => { const el = $("#restore-status"); if (el) el.textContent = rel; });
+      app.restoring = false;
+      setNotice(res.failed.length
+        ? `Restored ${fmtNum(res.copied)} files into ${to.name}/${name}. Not restored: ${res.failed.slice(0, 5).join("; ")}${res.failed.length > 5 ? "…" : ""}`
+        : `Restored ${fmtNum(res.copied)} files into ${to.name}/${name}. Your existing files were not touched.`);
+    } catch (e) {
+      app.restoring = false;
+      if (e.name === "AbortError") setNotice(null);
+      else setNotice(`Restore stopped: ${Engine.describe(e)}`);
+    }
+  }
+
+  async function takeOver(dashId) {
+    const d = dash(dashId);
+    try {
+      const mac = Engine.safeName(d.computerName, T().defComputer);
+      const root = await (await d.oneDrive.getDirectoryHandle(Engine.safeName(d.backupFolderName, T().defFolder), { create: true }))
+        .getDirectoryHandle(mac, { create: true });
+      await Engine.claimOwner(root, app.data.installID, mac);
+      startBackup(d.id, "manual");
+    } catch (e) { setNotice(`Could not take over the folder: ${Engine.describe(e)}`); }
+  }
+
+  function downloadLog(d, r) {
+    const blob = new Blob([(BRAND.logHeader ? BRAND.logHeader + "\n" : "") + `Dashboard: ${d.name}\n` + Engine.logText(r)], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${BRAND.file}-${Engine.safeName(d.name, "backup").replace(/\s+/g, "-")}-${r.started.slice(0, 19).replace(/[:T]/g, "-")}.log`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  // ---- Wording ----
+  const outcomeTitle = o => ({ success: "Backed up", partial: "Backed up with problems", failed: "Backup failed", cancelled: "Stopped" })[o] || "";
+  const outcomeIcon = o => ({ success: "✓", partial: "!", failed: "✕", cancelled: "‖" })[o] || "";
+  const sum = (r, k) => r.sources.reduce((a, s) => a + (s[k] || 0), 0);
+  const destLabel = d => d.oneDrive
+    ? `${esc(d.oneDrive.name)} <span class="dim">› ${esc(Engine.safeName(d.backupFolderName, T().defFolder))} › ${esc(Engine.safeName(d.computerName, T().defComputer))}</span>`
+    : `<span class="dim">No OneDrive folder chosen</span>`;
+
+  function scheduleText(sch) {
+    if (sch.kind === "manual") return "Only when you click Back Up Now";
+    if (sch.kind === "hourly") return "Every hour";
+    if (sch.kind === "every6Hours") return "Every 6 hours";
+    const times = Engine.scheduleTimes(sch).map(t => new Date(2000, 0, 1, t.hour, t.minute).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
+    const days = sch.days?.length === 7 || !sch.days?.length ? "Every day"
+      : sch.days.join() === "1,2,3,4,5" ? "Weekdays"
+      : sch.days.join() === "0,6" ? "Weekends"
+      : sch.days.map(x => DAY_NAMES[x]).join(", ");
+    return `${days} at ${times.join(", ")}`;
+  }
+
+  function headline(d) {
+    if (isRunning(d.id)) {
+      return ({ preparing: "Getting ready…", scanning: "Looking for changes…", copying: "Backing up…", cleaning: "Tidying the backup…", finishing: "Finishing…" })[app.progress?.phase] || "Backing up…";
+    }
+    if (isQueued(d.id)) return "Waiting for another dashboard to finish…";
+    const last = lastReport(d.id);
+    if (!last) return "Not backed up yet";
+    if (last.outcome === "failed") return "Last backup failed";
+    if (last.outcome === "cancelled") { const g = lastGood(d.id); return g ? `Last backup: ${fmtWhen(g.finished)}` : "Backup stopped"; }
+    return `Last backup: ${fmtWhen(last.finished)}`;
+  }
+
+  function nextText(d) {
+    const base = Engine.scheduleBase(d, historyOf(d.id));
+    const next = base && Engine.nextRun(d.schedule, base);
+    return next ? fmtWhen(Math.max(next, Date.now())) : null;
+  }
+
+  function subline(d) {
+    if (isRunning(d.id)) {
+      return app.progress?.phase === "scanning"
+        ? "Comparing your folders with the backup. Unchanged files are skipped."
+        : "Copying into your OneDrive folder. The OneDrive app uploads in the background.";
+    }
+    if (!historyOf(d.id).length && !(d.oneDrive && d.sources.length)) return "Add folders and choose the OneDrive folder. Then click Back Up Now, or let the schedule start it while this tab is open.";
+    const last = lastReport(d.id);
+    const parts = [];
+    if (last?.outcome === "failed" && last.message) parts.push(last.message);
+    const next = nextText(d);
+    parts.push(next ? `Next backup ${lowerFirst(next)} (${lowerFirst(scheduleText(d.schedule))}), if this tab is open.` : "Backups run when you click Back Up Now.");
+    return parts.join(" ");
+  }
+
+  function progressHTML() {
+    const p = app.progress;
+    if (!p) return "";
+    let frac = null;
+    if (["copying", "cleaning", "finishing"].includes(p.phase)) {
+      frac = p.bytesToCopy > 0 ? Math.min(1, p.bytesCopied / p.bytesToCopy) : p.filesToCopy > 0 ? Math.min(1, p.filesCopied / p.filesToCopy) : 1;
+    }
+    let detail = "";
+    if (p.phase === "scanning") detail = `${fmtNum(p.filesScanned)} files checked`;
+    if (p.phase === "copying") detail = `${fmtNum(p.filesCopied)} of ${fmtNum(p.filesToCopy)} files · ${fmtBytes(p.bytesCopied)} of ${fmtBytes(p.bytesToCopy)}`;
+    let eta = "";
+    if (p.phase === "copying" && app.speed > 0) {
+      eta = `${fmtBytes(app.speed)}/s`;
+      if (p.bytesToCopy > p.bytesCopied) eta += ` · about ${fmtDur((p.bytesToCopy - p.bytesCopied) / app.speed)} left`;
+    }
+    document.title = frac != null ? `${BRAND.title} · ${Math.round(frac * 100)}%` : `${BRAND.title} · Backing up…`;
+    return `
+      <div class="bar ${frac == null ? "busy" : ""}"><div style="width:${frac == null ? 30 : (frac * 100).toFixed(1)}%"></div></div>
+      <div class="row small dim"><span>${esc(detail)}</span><span>${esc(eta)}</span></div>
+      ${p.currentItem ? `<div class="tiny faint ellipsis">${esc(p.sourceName)} › ${esc(p.currentItem)}</div>` : ""}`;
+  }
+
+  function paintProgress() {
+    const id = app.running?.dashId;
+    for (const el of document.querySelectorAll("[data-progress]")) {
+      el.innerHTML = el.dataset.progress === id ? progressHTML() : "";
+    }
+    for (const el of document.querySelectorAll("[data-headline]")) {
+      const d = dash(el.dataset.headline);
+      if (d) el.textContent = headline(d);
+    }
+  }
+
+  // ---- Pages ----
+  const warn = (title, text, buttons = "") => `
+    <div class="warn"><div class="warn-icon">!</div><div class="grow"><div class="strong">${title}</div><div class="dim">${text}</div>
+    ${buttons ? `<div class="buttons">${buttons}</div>` : ""}</div></div>`;
+
+  function globalWarnings() {
+    if (!("showDirectoryPicker" in window)) {
+      return [warn("This browser can't reach your folders", "Open this file in Google Chrome or Microsoft Edge. Safari and Firefox don't support picking folders for reading and writing.")];
+    }
+    if (anyNeedsAccess() && dashes().every(d => d.sources.every(s => s.handle))) {
+      return [warn("Chrome needs your OK again", "For your privacy, Chrome asks again for access to your folders each time this page is opened. One click covers every dashboard.",
+        `<button class="primary" data-act="allow">Allow Access</button>`)];
+    }
+    return [];
+  }
+
+  function dashWarnings(d) {
+    const out = [];
+    const last = lastReport(d.id);
+    if (last?.otherOwner && !isRunning(d.id)) {
+      out.push(warn("Another install uses this backup folder",
+        `“${esc(last.otherOwner)}” already backs up to ${destLabel(d)}. That's another computer with the same folder name${T().macApp ? ", or the Mac app version on this Mac" : ""}. Two installs in one folder would overwrite each other.`,
+        `<button data-act="page" data-page="folders">Rename This ${T().computer}'s Folder</button> <button data-act="takeover" data-id="${esc(d.id)}">Take Over</button>`));
+    }
+    if (!d.oneDrive) {
+      out.push(warn("Choose the OneDrive folder", T().odHint,
+        `<button data-act="pick-onedrive">Choose OneDrive Folder…</button>`));
+    }
+    if (d.sources.some(x => x.enabled && !x.handle)) {
+      out.push(warn("Add this dashboard's folders again", "“Remember folders between visits” is off, so pick or drag the folders in again for this visit. They keep their settings.",
+        `<button data-act="page" data-page="folders">Open Folders</button>`));
+    }
+    if (!d.sources.length) {
+      out.push(warn("Add the folders to back up", `Pick ${T().videosLabel}, Music or Pictures with one click, or drag several folders from ${T().files} at once. Desktop, Documents and Downloads need dragging.`,
+        `<button data-act="page" data-page="folders">Open Folders</button>`));
+    }
+    return out;
+  }
+
+  function dashCard(d) {
+    const last = lastReport(d.id);
+    const icon = isRunning(d.id) ? "spin" : last ? oc(last.outcome) : "";
+    const next = nextText(d);
+    const on = d.sources.filter(s => s.enabled).length;
+    return `
+      <div class="card dash-card">
+        <div class="row center gap">
+          <div class="status-icon small-icon ${esc(icon)}">${isRunning(d.id) ? "↻" : last ? outcomeIcon(last.outcome) : "↑"}</div>
+          <div class="grow">
+            <button class="link-title" data-act="open" data-id="${esc(d.id)}">${esc(d.name)}</button>
+            <div class="small dim" data-headline="${esc(d.id)}">${esc(headline(d))}</div>
+          </div>
+        </div>
+        <div class="small">${destLabel(d)}</div>
+        <div class="small dim">${on} of ${d.sources.length} folder${d.sources.length === 1 ? "" : "s"} on · ${esc(scheduleText(d.schedule))}${next && d.schedule.kind !== "manual" ? ` · next ${esc(lowerFirst(next))}` : ""}</div>
+        ${statusLine(d)}
+        <div data-progress="${esc(d.id)}"></div>
+        <div class="buttons">
+          ${isRunning(d.id) || isQueued(d.id)
+            ? `<button data-act="stop" data-id="${esc(d.id)}">${isQueued(d.id) ? "Cancel" : "Stop"}</button>`
+            : `<button class="primary" data-act="backup" data-id="${esc(d.id)}" ${d.oneDrive && on ? "" : "disabled"}>Back Up Now</button>`}
+          <button data-act="open" data-id="${esc(d.id)}">Open</button>
+        </div>
+      </div>`;
+  }
+
+  function pageHome() {
+    const ready = dashes().filter(d => d.oneDrive && d.sources.some(s => s.enabled));
+    return `
+      ${globalWarnings().join("")}
+      <div class="row center home-bar">
+        <span class="dim">${dashes().length} dashboard${dashes().length === 1 ? "" : "s"}. Backups run one at a time; the others wait their turn.${BRAND.maker ? ` ${esc(BRAND.name)} by <a href="${esc(BRAND.site)}" target="_blank" rel="noopener noreferrer">${esc(BRAND.siteLabel)}</a>.` : ""}</span>
+        <span class="buttons"><button data-act="backup-all" ${ready.length ? "" : "disabled"}>Back Up All Now</button>
+        <button data-act="new-dash">New Dashboard</button></span>
+      </div>
+      <div class="dash-grid">${dashes().map(dashCard).join("")}</div>`;
+  }
+
+  function pageOverview(d) {
+    const last = lastReport(d.id);
+    const on = d.sources.filter(x => x.enabled).map(x => esc(x.name));
+    const icon = isRunning(d.id) ? "spin" : last ? oc(last.outcome) : "";
+    return `
+      ${globalWarnings().join("")}${dashWarnings(d).join("")}
+      <div class="card">
+        <div class="row center gap">
+          <div class="status-icon ${esc(icon)}">${isRunning(d.id) ? "↻" : last ? outcomeIcon(last.outcome) : "↑"}</div>
+          <div class="grow">
+            <div class="title" data-headline="${esc(d.id)}">${esc(headline(d))}</div>
+            <div class="dim">${esc(subline(d))}</div>
+            ${statusLine(d)}
+          </div>
+          ${isRunning(d.id) || isQueued(d.id)
+            ? `<button data-act="stop" data-id="${esc(d.id)}">${isQueued(d.id) ? "Cancel" : "Stop"}</button>`
+            : `<button class="primary big" data-act="backup" data-id="${esc(d.id)}" ${d.oneDrive && d.sources.length ? "" : "disabled"}>Back Up Now</button>`}
+        </div>
+        <div data-progress="${esc(d.id)}"></div>
+      </div>
+      <div class="card">
+        <div class="strong">Where the backup goes</div>
+        <div>${destLabel(d)}</div>
+        <div class="small dim">${on.length ? "Folders: " + on.join(", ") : "No folders switched on."}</div>
+        <div class="small dim">Schedule: ${esc(scheduleText(d.schedule))}</div>
+        <div class="buttons"><button data-act="page" data-page="folders">Change Folders</button>
+          <button data-act="page" data-page="settings">Change Schedule</button>
+          <button data-act="restore" ${d.oneDrive && !app.restoring ? "" : "disabled"}>Restore Files…</button></div>
+        <div class="tiny faint ellipsis" id="restore-status"></div>
+      </div>
+      ${last && !isRunning(d.id) ? `
+      <div class="card">
+        <div class="row"><span class="strong">Last backup${last.selection ? " (selected folders)" : ""}</span><span class="small dim">${esc(fmtWhen(last.finished))} · took ${esc(fmtDur((new Date(last.finished) - new Date(last.started)) / 1000))}</span></div>
+        <div class="stats">
+          <div><b>${fmtNum(sum(last, "copied"))}</b><span>copied</span></div>
+          <div><b>${esc(fmtBytes(sum(last, "bytesCopied")))}</b><span>written to OneDrive folder</span></div>
+          <div><b>${fmtNum(sum(last, "unchanged"))}</b><span>already backed up</span></div>
+          <div><b>${fmtNum(sum(last, "skipped") + sum(last, "failed"))}</b><span>skipped or failed</span></div>
+        </div>
+        ${last.issueCount || last.sources.some(x => x.note) ? `<div class="buttons"><button data-act="page" data-page="history">See Details</button></div>` : ""}
+      </div>` : ""}`;
+  }
+
+  function pageFolders(d) {
+    const lastNotes = new Map((lastReport(d.id)?.sources || []).map(x => [x.path, x.note]));
+    for (const id of [...app.selected]) if (!d.sources.some(s => s.id === id)) app.selected.delete(id);
+    const n = app.selected.size;
+    const all = d.sources.length > 0 && n === d.sources.length;
+    const rows = d.sources.map(src => {
+      const perm = app.perms.get(src.id);
+      const note = lastNotes.get(src.name);
+      return `
+        <div class="folder ${app.selected.has(src.id) ? "picked" : ""}">
+          <input type="checkbox" class="pick" data-act="select" data-id="${esc(src.id)}" ${app.selected.has(src.id) ? "checked" : ""} aria-label="Select ${esc(src.name)}">
+          <div class="folder-icon">▤</div>
+          <div class="grow">
+            <div class="strong">${esc(src.name)} ${src.backupName !== src.name ? `<span class="small dim">as “${esc(src.backupName)}”</span>` : ""}</div>
+            ${!src.handle ? `<div class="small warn-text">Pick it or drag it into the box below again (folders are not remembered between visits).</div>`
+              : perm !== "granted" ? `<div class="small warn-text">Needs access <button class="small-btn" data-act="allow-one" data-id="${esc(src.id)}">Allow</button></div>` : ""}
+            ${note ? `<div class="small warn-text">${esc(note)}</div>` : ""}
+          </div>
+          <label class="switch" title="Back up ${esc(src.name)}"><input type="checkbox" data-act="toggle" data-id="${esc(src.id)}" ${src.enabled ? "checked" : ""} aria-label="Back up ${esc(src.name)}"><span></span></label>
+        </div>`;
+    }).join("");
+    const others = dashes().filter(x => x.id !== d.id);
+    const have = new Set(d.sources.map(x => x.name.toLowerCase()));
+    const firstRun = dashes().length === 1 && !d.sources.length && !historyOf(d.id).length;
+    return `
+      ${globalWarnings().join("")}
+      ${firstRun ? `<div class="card"><div class="row center"><span class="strong">Setting up on</span>${osChooser()}</div></div>` : ""}
+      <div class="card">
+        <div class="row center"><span class="strong">Folders in this dashboard</span>
+          ${d.sources.length ? `<label class="check small"><input type="checkbox" data-act="select-all" ${all ? "checked" : ""}> Select all</label>` : ""}</div>
+        ${n ? `<div class="bulk"><span class="strong">${n} selected</span>
+          <button data-act="bulk" data-op="backup" ${d.oneDrive && !isRunning(d.id) ? "" : "disabled"}>Back Up Selected Now</button>
+          <button data-act="bulk" data-op="on">Turn On</button><button data-act="bulk" data-op="off">Turn Off</button>
+          ${others.length ? `<select data-act="bulk-move" aria-label="Move selected folders to another dashboard"><option value="">Move to…</option>${others.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join("")}</select>` : ""}
+          <button data-act="bulk" data-op="remove">Remove</button>
+          <button class="link" data-act="select-none">Clear</button></div>` : ""}
+        ${rows || `<div class="dim">No folders yet.</div>`}
+        ${app.data.general.os === "windows" ? `<div class="small dim">If OneDrive's own “Back up important PC folders” is on (OneDrive settings › Sync and back up), Desktop, Documents and Pictures already live in OneDrive: don't add them here too.</div>` : ""}
+        <div class="strong add-title">Add folders</div>
+        <div class="buttons">
+          <button data-act="pick-source" data-start="videos" ${have.has(T().videosLabel.toLowerCase()) ? "disabled" : ""}>${T().videosLabel}</button>
+          <button data-act="pick-source" data-start="music" ${have.has("music") ? "disabled" : ""}>Music</button>
+          <button data-act="pick-source" data-start="pictures" ${have.has("pictures") ? "disabled" : ""}>Pictures</button>
+          <button data-act="pick-source" data-start="documents">Other Folder…</button>
+        </div>
+        <div class="small dim">Each button opens Chrome's folder picker at that folder: click Select. Chrome's picker takes one folder at a time.</div>
+        <div id="drop" class="drop">
+          <div class="strong">Drag several folders here at once</div>
+          <div class="small dim">In ${T().files}, ${T().multi} the folders you want (for example Desktop, Documents and Downloads in ${T().home}), then drag them all onto this box. Desktop, Documents and Downloads can only be added this way.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="strong">OneDrive</div>
+        <div class="field"><label>OneDrive folder</label>
+          <div class="row center gap"><span class="grow">${d.oneDrive ? esc(d.oneDrive.name) : `<span class="dim">Not chosen</span>`}</span>
+          ${d.oneDrive && app.perms.get(`od:${d.id}`) !== "granted" ? `<button class="small-btn" data-act="allow-od">Allow</button>` : ""}
+          <button data-act="pick-onedrive">${d.oneDrive ? "Change…" : "Choose…"}</button></div></div>
+        <div class="field"><label for="f-folder">Backup folder in OneDrive</label><input id="f-folder" data-field="backupFolderName" value="${esc(d.backupFolderName)}"></div>
+        <div class="field"><label for="f-mac">This ${T().computer}'s folder</label><input id="f-mac" data-field="computerName" value="${esc(d.computerName)}" placeholder="${esc(T().placeholder)}"></div>
+        ${app.data.general.os === "windows" ? `<div class="small dim">Synced SharePoint libraries appear in File Explorer under your organisation's name (not under OneDrive). Colleagues can open them, so never pick one here.</div>` : ""}
+        <div class="small dim">Files go to ${destLabel(d)} › &lt;folder&gt;. Give each ${T().computer} its own name. Renaming starts a fresh copy; the old one stays in OneDrive until you delete it there.</div>
+        <div class="small dim">While a file copies, Chrome writes it as &lt;name&gt;.crswap beside the final file, and OneDrive may start uploading that temporary file. ${T().macApp ? "For very large folders such as Movies, the Mac app version avoids that extra upload traffic." : "Expect extra upload traffic for very large folders such as Videos."}</div>
+      </div>`;
+  }
+
+  function pageHistory(d) {
+    const list = historyOf(d.id);
+    if (!list.length) return `<div class="card dim">No backups yet. Each backup of this dashboard shows up here with what was copied and anything that went wrong.</div>`;
+    const sel = list.find(r => r.id === app.selectedRun[d.id]) || list[0];
+    const items = list.map(r => {
+      const copied = sum(r, "copied");
+      const line = r.outcome === "failed" ? (r.message || "Failed") : r.outcome === "cancelled" ? `Stopped · ${fmtNum(copied)} copied`
+        : copied ? `${fmtNum(copied)} files · ${fmtBytes(sum(r, "bytesCopied"))}` : "No changes";
+      return `<button class="run ${r.id === sel.id ? "selected" : ""}" data-act="select-run" data-id="${esc(r.id)}">
+        <span class="badge ${esc(oc(r.outcome))}">${outcomeIcon(r.outcome)}</span>
+        <span class="grow"><span>${esc(fmtWhen(r.started))}</span><span class="tiny dim ellipsis">${esc(line)}</span></span></button>`;
+    }).join("");
+    const del = sum(sel, "deleted") > 0;
+    const srcRows = sel.sources.map(x => `<tr><td>${esc(x.name)}${x.note ? `<div class="tiny ${x.unreadable || x.incomplete ? "warn-text" : "dim"}">${esc(x.note)}</div>` : ""}</td>
+      <td>${fmtNum(x.copied)}</td><td>${fmtNum(x.unchanged)}</td><td>${fmtNum(x.skipped)}</td><td>${fmtNum(x.failed)}</td>${del ? `<td>${fmtNum(x.deleted)}</td>` : ""}</tr>`).join("");
+    return `
+      <div class="history">
+        <div class="runs">${items}<button class="link" data-act="clear-history">Clear this dashboard's history</button></div>
+        <div class="grow">
+          <div class="card">
+            <div class="row center"><span class="title ${esc(oc(sel.outcome))}-text">${outcomeIcon(sel.outcome)} ${esc(outcomeTitle(sel.outcome))}</span>
+              <button data-act="log" data-id="${esc(sel.id)}">Download Log</button></div>
+            <div class="dim">${esc(new Date(sel.started).toLocaleString())} · took ${esc(fmtDur((new Date(sel.finished) - new Date(sel.started)) / 1000))}${sel.trigger ? ` · ${esc(sel.trigger)}` : ""}${sel.selection ? " · selected folders only" : ""}</div>
+            ${sel.message ? `<div>${esc(sel.message)}</div>` : ""}
+            ${sel.namesHidden ? `<div class="small dim">File names were not kept for this backup (General › Privacy).</div>` : ""}
+            ${sel.sources.length ? `<table><tr><th>Folder</th><th>Copied</th><th>Unchanged</th><th>Skipped</th><th>Failed</th>${del ? "<th>Removed</th>" : ""}</tr>${srcRows}</table>` : ""}
+          </div>
+          ${sel.removed?.length ? `<details class="card"><summary class="strong">Removed from the backup (${sel.removed.length < sum(sel, "deleted") ? `first ${sel.removed.length} of ${fmtNum(sum(sel, "deleted"))}` : sel.removed.length})</summary>
+            ${sel.removed.map(p => `<div class="small mono">🗑 ${esc(p)}</div>`).join("")}</details>` : ""}
+          ${sel.issues.length ? `<div class="card"><div class="strong">Problems (${sel.issueCount > sel.issues.length ? `first ${sel.issues.length} of ${fmtNum(sel.issueCount)}` : sel.issueCount})</div>
+            ${sel.issues.map(i => `<div class="issue"><span class="${i.kind === "failed" ? "fail-text" : "dim"}">${i.kind === "failed" ? "✕" : "−"}</span>
+              <div><div class="small mono">${esc(i.path)}</div><div class="tiny dim">${esc(i.reason)}</div></div></div>`).join("")}</div>` : ""}
+        </div>
+      </div>`;
+  }
+
+  function pageSettings(d) {
+    const sch = d.schedule;
+    const ex = d.excludes.map(x => (x === "Icon\r" ? "Icon\\r" : x)).join("\n");
+    const times = Engine.scheduleTimes(sch);
+    return `
+      <div class="card">
+        <div class="field"><label for="f-name">Dashboard name</label><input id="f-name" data-field="name" value="${esc(d.name)}" maxlength="60"></div>
+      </div>
+      <div class="card">
+        <div class="strong">Schedule</div>
+        <div class="field"><label for="f-sched">Back up</label>
+          <select id="f-sched" data-field="schedule.kind">
+            ${[["manual", "Only when I click Back Up Now"], ["daily", "At set times"], ["hourly", "Every hour"], ["every6Hours", "Every 6 hours"]]
+              .map(([v, t]) => `<option value="${v}" ${sch.kind === v ? "selected" : ""}>${t}</option>`).join("")}
+          </select></div>
+        ${sch.kind === "daily" ? `
+          <div class="field"><label>At</label>
+            <div class="times">
+              ${times.map((t, i) => `<span class="time-chip"><input type="time" data-field="schedule.time" data-index="${i}" value="${pad(t.hour)}:${pad(t.minute)}" aria-label="Backup time ${i + 1}">
+                ${times.length > 1 ? `<button class="icon-btn" data-act="time-remove" data-index="${i}" aria-label="Remove this time" title="Remove this time">×</button>` : ""}</span>`).join("")}
+              ${times.length < 6 ? `<button class="small-btn" data-act="time-add">Add a time</button>` : ""}
+            </div></div>
+          <div class="field"><label>On</label>
+            <div class="days">
+              ${[1, 2, 3, 4, 5, 6, 0].map(x => `<label class="day ${sch.days.includes(x) ? "on" : ""}"><input type="checkbox" data-field="schedule.day" value="${x}" ${sch.days.includes(x) ? "checked" : ""}>${DAY_NAMES[x]}</label>`).join("")}
+              <button class="link" data-act="days" data-set="all">Every day</button><button class="link" data-act="days" data-set="weekdays">Weekdays</button>
+            </div></div>` : ""}
+        ${statusLine(d)}
+        <div class="small dim">${esc(scheduleText(sch))}${nextText(d) && sch.kind !== "manual" ? `. Next: ${esc(lowerFirst(nextText(d)))}` : ""}. Scheduled backups run while this tab is open. A backup missed while the ${T().computer} slept or the tab was closed runs soon after you come back.</div>
+      </div>
+      <div class="card">
+        <div class="strong">Deleted files</div>
+        <label class="check"><input type="radio" name="del" data-field="deletionPolicy" value="keep" ${d.deletionPolicy === "keep" ? "checked" : ""}> Keep them in the backup</label>
+        <label class="check"><input type="radio" name="del" data-field="deletionPolicy" value="mirror" ${d.deletionPolicy === "mirror" ? "checked" : ""}> Remove them from the backup too</label>
+        <div class="small dim">${d.deletionPolicy === "keep"
+          ? "Safest. The backup only grows, so a file deleted by mistake can still be restored."
+          : `The backup matches your ${T().computer}. Removed files go to the OneDrive recycle bin, where your organisation's retention rules apply. OneDrive Backup skips removal when a folder could not be read fully or more than half of it would go, and lists every removed file in History.`}</div>
+      </div>
+      <div class="card">
+        <div class="strong">Leave out</div>
+        <label class="check"><input type="checkbox" data-field="skipHidden" ${d.skipHidden ? "checked" : ""}> Skip hidden files (names starting with a dot)</label>
+        <textarea id="f-ex" data-field="excludes" rows="7" spellcheck="false">${esc(ex)}</textarea>
+        <div class="row"><span class="small dim">One pattern per line. * matches anything: *.tmp, node_modules, .DS_Store. App bundles (.app) are always skipped.</span>
+          <button class="small-btn" data-act="reset-ex">Reset</button></div>
+      </div>
+      <div class="card">
+        <div class="strong">Dashboard</div>
+        <div class="buttons"><button data-act="duplicate">Duplicate Settings Into a New Dashboard</button>
+          <button data-act="delete-dash" ${dashes().length > 1 ? "" : "disabled"}>Delete This Dashboard…</button></div>
+        <div class="small dim">Deleting removes the dashboard and its history from this page. Its backup in OneDrive stays.</div>
+      </div>`;
+  }
+
+  const osChooser = () => `
+    <div class="os-choice" role="radiogroup" aria-label="This computer">
+      ${Object.entries(TERMS).map(([k, t]) => `<label class="os ${app.data.general.os === k ? "on" : ""}"><input type="radio" name="os" data-field="os" value="${k}" ${app.data.general.os === k ? "checked" : ""}>${t.label}</label>`).join("")}
+    </div>`;
+
+  /// The maker's About card (branded builds only).
+  const aboutCard = () => !BRAND.maker ? "" : `
+      <div class="card about">
+        <div class="row center gap">
+          <div class="about-logo">${BRAND.logo("ab")}</div>
+          <div class="grow">
+            <div class="title">${esc(BRAND.name)}</div>
+            <div class="dim">Created by <a href="${esc(BRAND.site)}" target="_blank" rel="noopener noreferrer">${esc(BRAND.siteLabel)}</a></div>
+            <div class="small dim">Questions, feedback and security reports: <a href="mailto:${esc(BRAND.contact)}">${esc(BRAND.contact)}</a></div>
+          </div>
+        </div>
+        <div class="small dim">${esc(BRAND.name)} is part of the ${esc(BRAND.maker)} family of tools for Mac and Windows. It runs entirely in your browser and sends nothing to ${esc(BRAND.maker)}: your files go only to your own OneDrive folder.</div>
+      </div>`;
+
+  function pageGeneral() {
+    const g = app.data.general;
+    return `${aboutCard()}
+      <div class="card">
+        <div class="strong">This computer</div>
+        ${osChooser()}
+        <div class="small dim">Changes the instructions (${esc(TERMS.mac.files)} or ${esc(TERMS.windows.files)}), the default folder names, and the files left out. Detected: ${esc(TERMS[Engine.detectOS(navigator)].label)}.</div>
+      </div>
+      <div class="card">
+        <div class="strong">While backing up</div>
+        <label class="check"><input type="checkbox" data-field="keepAwake" ${g.keepAwake ? "checked" : ""}> Keep the screen awake</label>
+        <div class="small dim">Chrome may put tabs you are not looking at to sleep. Add this page under Chrome Settings › Performance › "Always keep these sites active", or keep it in its own window.${T().macApp ? " For backups with no browser open, use the Mac app version." : ""}</div>
+        ${"Notification" in window && Notification.permission === "default" ? `<div class="buttons"><button data-act="notify">Show a notification after scheduled backups</button></div>` : ""}
+      </div>
+      <div class="card">
+        <div class="strong">Privacy</div>
+        <div class="small dim">Chrome keeps one shared storage area for every HTML file opened from disk. Another local HTML file you open in this Chrome profile, such as a downloaded attachment, could read what this page stores there and ask for access to the same folders. The safest setup is a Chrome profile used only for this backup page: Chrome menu › Profiles › Add, then open ${esc(BRAND.fileName)} in that profile.</div>
+        <label class="check"><input type="checkbox" data-field="rememberFolders" ${g.rememberFolders ? "checked" : ""}> Remember folders between visits</label>
+        <div class="small dim">Off: folder access stays in this tab only, and you pick or drag the folders in each time you open Engine. Scheduled backups still run while the tab stays open.</div>
+        <label class="check"><input type="checkbox" data-field="keepFileNames" ${g.keepFileNames ? "checked" : ""}> Keep file names in history</label>
+        <div class="small dim">Off: History keeps counts, folder names and reasons, without the names of your files. Past entries are not changed.</div>
+      </div>
+      <div class="card">
+        <div class="strong">This page's data</div>
+        <div class="small dim">Dashboards, folder access and history are stored in this Chrome profile, not in OneDrive. Clearing Chrome's site data removes them; the backups stay.</div>
+        <div class="buttons"><button data-act="forget">Forget Everything…</button></div>
+      </div>`;
+  }
+
+  // ---- Rendering ----
+  let renderPending = false;
+  /// For redraws nobody asked for (a scheduled backup starting or ending):
+  /// wait while a text field or menu on the page has focus, so typing is not lost.
+  function renderBackground() {
+    const f = document.activeElement;
+    if (f && $("#page").contains(f) && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName) && f.type !== "checkbox") {
+      renderPending = true;
+      $("#notice").innerHTML = app.notice ? `<div class="notice"><span class="grow">${esc(app.notice)}</span></div>` : "";
+      return;
+    }
+    render();
+  }
+  document.addEventListener("focusout", () => setTimeout(() => {
+    if (renderPending && !$("#page").contains(document.activeElement)) { renderPending = false; render(); }
+  }, 0));
+
+  function sidebar() {
+    const items = dashes().map(d => {
+      const last = lastReport(d.id);
+      const state = isRunning(d.id) ? "running" : isQueued(d.id) ? "waiting" : last ? oc(last.outcome) : "new";
+      const active = app.view === "dash" && d.id === app.data.activeId;
+      return `<button class="dash-link ${active ? "active" : ""}" data-act="open" data-id="${esc(d.id)}">
+        <span class="dot ${esc(state)}" aria-hidden="true"></span><span class="ellipsis">${esc(d.name)}</span></button>`;
+    }).join("");
+    $("#nav").innerHTML = `
+      <button class="${app.view === "home" ? "active" : ""}" data-act="home">All Dashboards</button>
+      <div class="nav-label">Dashboards</div>
+      ${items}
+      <button class="nav-add" data-act="new-dash">+ New Dashboard</button>
+      <div class="nav-label"></div>
+      <button class="${app.view === "general" ? "active" : ""}" data-act="general">General</button>`;
+  }
+
+  const PAGES = { overview: ["Overview", pageOverview], folders: ["Folders", pageFolders], history: ["History", pageHistory], settings: ["Settings", pageSettings] };
+
+  function render() {
+    renderPending = false;
+    sidebar();
+    let title, body, tabs = "";
+    if (app.view === "home") { title = "All Dashboards"; body = pageHome(); }
+    else if (app.view === "general") { title = "General"; body = pageGeneral(); }
+    else {
+      const d = dash();
+      title = d.name;
+      tabs = `<div class="tabs" role="tablist">${Object.entries(PAGES).map(([k, [t]]) =>
+        `<button role="tab" aria-selected="${app.page === k}" tabindex="${app.page === k ? 0 : -1}" class="${app.page === k ? "active" : ""}" data-act="page" data-page="${k}">${t}</button>`).join("")}</div>`;
+      body = PAGES[app.page][1](d);
+    }
+    $("#page-title").textContent = title;
+    $("#brand-sub").textContent = BRAND.maker ? `by ${BRAND.maker} · for ${T().label}` : `for ${T().label}`;
+    $("#foot-text").textContent = `Runs in Chrome or Edge. Nothing leaves ${T().thisComputer} except through OneDrive.`;
+    $("#tabs").innerHTML = tabs;
+    $("#notice").innerHTML = app.notice
+      ? `<div class="notice"><span class="grow">${esc(app.notice)}</span><button class="icon-btn" data-act="dismiss" title="Dismiss" aria-label="Dismiss message">×</button></div>` : "";
+    $("#page").innerHTML = body;
+    paintProgress();
+    wireDrop();
+    if (!app.running) document.title = BRAND.title;
+  }
+
+  // ---- Events ----
+  document.addEventListener("click", async e => {
+    const t = e.target.closest("[data-act]");
+    if (!t || t.tagName === "SELECT" || (t.tagName === "INPUT" && t.type !== "button")) return;
+    const d = dash();
+    const id = t.dataset.id;
+    const src = id && d.sources.find(x => x.id === id);
+    switch (t.dataset.act) {
+      case "home": app.view = "home"; app.notice = null; render(); break;
+      case "general": app.view = "general"; render(); break;
+      case "open": openDash(id); break;
+      case "page": app.page = t.dataset.page; app.selected.clear(); render(); break;
+      case "new-dash": newDashboard(); break;
+      case "duplicate": {
+        const copy = { ...d, id: crypto.randomUUID(), name: `${d.name} copy`.slice(0, 60), sources: [] };
+        const nd = Engine.cleanDashboard(copy, dashes().length, new Set(), new Set(dashes().flatMap(x => [x.id, ...x.sources.map(s => s.id)])));
+        nd.oneDrive = d.oneDrive;
+        setSchedule(nd, {});
+        dashes().push(nd);
+        app.history[nd.id] = [];
+        if (d.oneDrive) app.perms.set(`od:${nd.id}`, app.perms.get(`od:${d.id}`));
+        app.data.activeId = nd.id;
+        app.page = "folders";
+        await save();
+        setNotice(`Made "${nd.name}" with the same OneDrive folder, schedule and rules. Add its folders here.`);
+        break;
+      }
+      case "delete-dash": deleteDashboard(d.id); break;
+      case "backup": startBackup(id || d.id, "manual"); break;
+      case "backup-all": {
+        const ready = dashes().filter(x => x.oneDrive && x.sources.some(s => s.enabled));
+        await requestAccess(ready);
+        for (const x of ready) startBackup(x.id, "queued");
+        break;
+      }
+      case "stop": stopBackup(id || d.id); break;
+      case "allow": await requestAccess(); tick(); break;
+      case "allow-od":
+        try { app.perms.set(`od:${d.id}`, await d.oneDrive.requestPermission({ mode: "readwrite" })); } catch {}
+        render();
+        break;
+      case "allow-one":
+        if (src) {
+          try { app.perms.set(src.id, await src.handle.requestPermission({ mode: "read" })); }
+          catch { setNotice(`Chrome won't re-open ${src.name} by itself. Remove it and drag it in from ${T().files} again.`); }
+          render();
+        }
+        break;
+      case "pick-source": pickSource(t.dataset.start || "documents"); break;
+      case "pick-onedrive": pickOneDrive(); break;
+      case "select-none": app.selected.clear(); render(); break;
+      case "bulk": bulk(t.dataset.op); break;
+      case "restore": restore(); break;
+      case "takeover": takeOver(id); break;
+      case "select-run": app.selectedRun[d.id] = id; render(); break;
+      case "log": { const r = historyOf(d.id).find(x => x.id === id); if (r) downloadLog(d, r); break; }
+      case "clear-history":
+        if (confirm(`Clear the history of "${d.name}"? Its backup in OneDrive is not touched.`)) { app.history[d.id] = []; await saveHistory(); render(); }
+        break;
+      case "reset-ex": d.excludes = Engine.DEFAULT_EXCLUDES.slice(); await save(); render(); break;
+      case "time-add": {
+        const times = Engine.scheduleTimes(d.schedule);
+        const free = Engine.nextFreeTime(times);
+        if (!free) break;
+        setSchedule(d, { times: [...times, free] });
+        await save(); render();
+        break;
+      }
+      case "time-remove": {
+        setSchedule(d, { times: Engine.scheduleTimes(d.schedule).filter((_, i) => i !== Number(t.dataset.index)) });
+        await save(); render();
+        break;
+      }
+      case "days":
+        setSchedule(d, { days: t.dataset.set === "weekdays" ? [1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, 6] });
+        await save(); render();
+        break;
+      case "notify": try { await Notification.requestPermission(); } catch {} render(); break;
+      case "forget":
+        if (confirm("Forget all dashboards, folder access and history in this browser? Your files and the backups in OneDrive are not touched.")) {
+          DB.db.close();
+          indexedDB.deleteDatabase(DB_NAME);
+          indexedDB.deleteDatabase(OLD_DB_NAME);
+          location.reload();
+        }
+        break;
+      case "dismiss": app.notice = null; render(); break;
+    }
+  });
+
+  document.addEventListener("change", async e => {
+    const t = e.target;
+    const d = dash();
+    const g = app.data.general;
+    if (t.dataset.act === "toggle") {
+      const src = d.sources.find(x => x.id === t.dataset.id);
+      if (src) { src.enabled = t.checked; await save(); render(); }
+      return;
+    }
+    if (t.dataset.act === "select") { t.checked ? app.selected.add(t.dataset.id) : app.selected.delete(t.dataset.id); render(); return; }
+    if (t.dataset.act === "select-all") { app.selected = new Set(t.checked ? d.sources.map(s => s.id) : []); render(); return; }
+    if (t.dataset.act === "bulk-move") { if (t.value) bulk("move", t.value); return; }
+    switch (t.dataset.field) {
+      case "name": d.name = t.value.trim().slice(0, 60) || d.name; break;
+      case "backupFolderName": d.backupFolderName = Engine.safeName(t.value, T().defFolder); break;
+      case "computerName": d.computerName = Engine.safeName(t.value, T().defComputer); break;
+      case "os": setOS(t.value); return;
+      case "schedule.kind": setSchedule(d, { kind: t.value }); break;
+      case "schedule.time": {
+        const [h, m] = t.value.split(":").map(Number);
+        const times = Engine.scheduleTimes(d.schedule).map((x, i) => (i === Number(t.dataset.index) ? { hour: h || 0, minute: m || 0 } : x));
+        const before = times.length;
+        setSchedule(d, { times });
+        if (d.schedule.times.length < before) app.notice = `${pad(h)}:${pad(m)} was already in the list, so the two were merged.`;
+        break;
+      }
+      case "schedule.day": {
+        const x = Number(t.value);
+        const days = new Set(d.schedule.days);
+        t.checked ? days.add(x) : days.delete(x);
+        if (!days.size) { setNotice("Pick at least one day."); render(); return; }
+        setSchedule(d, { days: [...days] });
+        break;
+      }
+      case "deletionPolicy": d.deletionPolicy = t.value === "mirror" ? "mirror" : "keep"; break;
+      case "skipHidden": d.skipHidden = t.checked; break;
+      case "excludes": d.excludes = t.value.split("\n").map(x => (x.trim() === "Icon\\r" ? "Icon\r" : x)).filter(x => x.trim()); break;
+      case "keepAwake": g.keepAwake = t.checked; break;
+      case "rememberFolders": g.rememberFolders = t.checked; break;
+      case "keepFileNames": g.keepFileNames = t.checked; break;
+      default: return;
+    }
+    await save();
+    render();
+  });
+
+  function wireDrop() {
+    const zone = $("#drop");
+    if (!zone) return;
+    zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("over"); });
+    zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+    zone.addEventListener("drop", async e => {
+      e.preventDefault();
+      zone.classList.remove("over");
+      // Ask for every handle before the first await: the drop data goes away after this event.
+      const pending = [...e.dataTransfer.items].filter(i => i.kind === "file" && i.getAsFileSystemHandle).map(i => i.getAsFileSystemHandle());
+      if (!pending.length) { setNotice("This browser can't take folders by drag and drop. Use Chrome or Edge."); return; }
+      const folders = [];
+      let files = 0, refused = 0;
+      for (const p of pending) {
+        try {
+          const h = await p;
+          if (h?.kind === "directory") folders.push(h); else files++;
+        } catch { refused++; }
+      }
+      await addHandles(folders);
+      const extra = [];
+      if (files) extra.push(`${files} single file${files === 1 ? "" : "s"} ignored (drop folders)`);
+      if (refused) extra.push(`Chrome refused ${refused} folder${refused === 1 ? "" : "s"}; add the folders inside with Other Folder… instead`);
+      if (extra.length) setNotice([app.notice, extra.join(". ") + "."].filter(Boolean).join(" "));
+    });
+  }
+
+  // Tabs follow the usual keyboard pattern: ← → (and Home/End) move between them.
+  document.addEventListener("keydown", e => {
+    if (!e.target.matches?.('#tabs [role="tab"]')) return;
+    const keys = Object.keys(PAGES);
+    const i = keys.indexOf(app.page);
+    const to = { ArrowRight: (i + 1) % keys.length, ArrowLeft: (i - 1 + keys.length) % keys.length, Home: 0, End: keys.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    app.page = keys[to];
+    app.selected.clear();
+    render();
+    $(`#tabs [data-page="${keys[to]}"]`)?.focus();
+  });
+
+  window.addEventListener("beforeunload", e => { if (app.running) { e.preventDefault(); e.returnValue = ""; } });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") { if (app.running) holdAwake(true); tick(); }
+  });
+
+  // ---- Start ----
+  (async () => {
+    try {
+      await DB.open();
+      if (!(await DB.get("app")) && !(await DB.get("settings"))) await moveOldStorage();
+      let raw = await DB.get("app");
+      let rawHistory = await DB.get("history2");
+      // Earlier single-dashboard versions kept "settings" and "history": move them into dashboard 1.
+      const legacy = !raw ? await DB.get("settings") : null;
+      if (legacy) { raw = legacy; rawHistory = await DB.get("history"); }
+      // Checked, not trusted: other local pages can write to this storage.
+      app.data = Engine.cleanApp(raw, crypto.randomUUID(), Engine.detectOS(navigator));
+      app.history = Engine.cleanHistoryMap(rawHistory, dashes().map(d => d.id), dashes()[0].id);
+      // Schedules saved before start points existed count from now.
+      let fixed = false;
+      for (const d of dashes()) if (!d.schedule.since) { setSchedule(d, {}); fixed = true; }
+      if (fixed && raw) await save();
+      if (!raw && app.data.general.os === "windows") {
+        for (const d of dashes()) { d.backupFolderName = TERMS.windows.defFolder; d.computerName = TERMS.windows.defComputer; }
+      }
+      if (!raw || legacy) {
+        await save();
+        await saveHistory();
+        if (legacy) { await DB.del("settings"); await DB.del("history"); }
+      }
+      await refreshPerms();
+    } catch (e) {
+      app.data = app.data || Engine.cleanApp(null, crypto.randomUUID(), Engine.detectOS(navigator));
+      app.notice = `OneDrive Backup couldn't open its storage in this browser (${e.message}). Settings won't be kept.`;
+    }
+    const first = dashes()[0];
+    if (dashes().length === 1 && !first.sources.length && !historyOf(first.id).length) { app.view = "dash"; app.page = "folders"; }
+    if (!app.notice) await sleepCheck();
+    beat();
+    render();
+    setInterval(tick, 60e3);
+    setTimeout(tick, 5e3);
+  })();
+})();
+
+</script>
+</body>
+</html>

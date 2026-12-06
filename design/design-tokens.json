@@ -1,0 +1,50 @@
+{
+  "$description": "Kosha design tokens. Light and dark values for every colour. Swift source of truth: Sources/Kosha/UI/KoshaStyle.swift (KoshaColor) and UI/Space.swift (Space, Radius).",
+  "color": {
+    "surface":    { "light": "#FAF8F4", "dark": "#1F1F21", "use": "window and popover background" },
+    "card":       { "light": "#FFFFFF", "dark": "#2A2A2D", "use": "cards on the surface" },
+    "line":       { "light": "#E7E3DC", "dark": "#3A3A3E", "use": "card borders, dividers" },
+    "text":       { "light": "system label", "dark": "system label", "use": "body text" },
+    "textMuted":  { "light": "system secondaryLabel", "dark": "system secondaryLabel", "use": "details, paths, times" },
+    "green":      { "light": "#017A53", "dark": "#3CC48F", "use": "healthy status, logo, selected settings page", "was": { "light": "#01875C" } },
+    "greenSoft":  { "light": "#E3F2EB", "dark": "#173328", "use": "privacy note, healthy tint" },
+    "onGreen":    { "light": "#FFFFFF", "dark": "#0B2A1E", "use": "symbol on a green fill", "new": true },
+    "amber":      { "light": "#9C5A00", "dark": "#F2A93B", "use": "needs attention, warnings", "was": { "light": "#B86A00" } },
+    "amberSoft":  { "light": "#FBF0DE", "dark": "#3A2C14", "use": "warning panels" },
+    "onAmber":    { "light": "#FFFFFF", "dark": "#2A1A00", "use": "symbol on an amber fill", "new": true },
+    "failed":     { "light": "system red", "dark": "system red", "use": "a backup that failed, in History only" },
+    "action":     { "light": "Mac accent colour", "dark": "Mac accent colour", "use": "Back Up Now and other primary buttons" },
+    "oneDrive":   { "light": "system blue", "dark": "system blue", "use": "the OneDrive cloud symbol only" },
+    "logo": {
+      "cloud":  "#015A37",
+      "folder": "#019365"
+    }
+  },
+  "space": { "xs": "4px", "sm": "8px", "md": "12px", "lg": "16px", "xl": "20px", "xxl": "24px", "section": "32px", "margin": "20px" },
+  "radius": { "small": "8px", "card": "12px", "appIconTile": "22.5%" },
+  "type": {
+    "family": "SF Pro (system)",
+    "styles": {
+      "largeTitle": { "size": 26, "weight": "bold", "use": "dashboard headline" },
+      "title":      { "size": 22, "weight": "bold", "use": "setup step titles" },
+      "title2":     { "size": 17, "weight": "semibold", "use": "popover status, section titles" },
+      "headline":   { "size": 13, "weight": "semibold", "use": "card titles, folder names" },
+      "body":       { "size": 13, "weight": "regular", "use": "running text" },
+      "callout":    { "size": 12, "weight": "regular", "use": "status lines, details" },
+      "caption":    { "size": 10, "weight": "regular", "use": "fine print under controls" }
+    },
+    "scale": [10, 12, 13, 17, 22, 26]
+  },
+  "size": {
+    "popoverWidth": "340px",
+    "setupWindow": "560x640px",
+    "settingsWindow": "820x600px",
+    "folderIcon": { "row": "24px", "setup": "32px" },
+    "overallMark": { "popover": "44px", "dashboard": "56px", "setupDone": "88px" },
+    "menuBarIcon": "20x16pt template"
+  },
+  "motion": {
+    "ringFill": "easeOut 0.3s",
+    "ringSpin": "linear 1.2s repeat, off with Reduce Motion"
+  }
+}
