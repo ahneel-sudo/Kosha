@@ -2,6 +2,10 @@
 
 Backs up your Mac's Desktop, Documents, Pictures, Movies, Music and Downloads to your
 OneDrive for work or school, on a schedule, from the menu bar.
+## Screenshots
+
+![Menu bar popover](screenshots/image-1796538093338.png)
+![Setup](screenshots/mage-1796538093338.png)
 
 Kosha copies new and changed files into the OneDrive folder on your Mac
 (`~/Library/CloudStorage/OneDrive-<organisation>`), under
